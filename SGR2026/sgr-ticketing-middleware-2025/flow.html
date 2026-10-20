@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SGR Ticketing System Flow</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SGR Ticketing System Flow</h1>
+        <div class="mermaid">
+            graph TB
+                Start[Start] --> Language{Language Selection}
+                Language -->|English| InitEn[Initialize English Flow]
+                Language -->|Swahili| InitSw[Initialize Swahili Flow]
+                
+                subgraph Trip Search Flow
+                    InitEn & InitSw --> GetStations[Get Station List]
+                    GetStations --> |User Input| FromStation[Select Boarding Station]
+                    FromStation --> ToStation[Select Landing Station]
+                    ToStation --> TravelDate[Select Travel Date]
+                    TravelDate --> Passengers[Number of Passengers]
+                    Passengers --> SearchTrips[Search Available Trips]
+                end
+                
+                SearchTrips --> |API Call| TripsAvailable{Trips Found?}
+                TripsAvailable -->|Yes| ShowTrips[Display Train Options]
+                TripsAvailable -->|No| RetrySearch[Show No Trips Message]
+                RetrySearch --> SearchTrips
+                
+                ShowTrips --> SelectTrain[Select Train]
+                SelectTrain --> ShowCarriages[Show Available Carriages]
+                ShowCarriages --> SelectCarriage[Select Railway Car]
+                
+                subgraph Authentication Flow
+                    SelectCarriage --> PhoneNumber[Enter Phone Number]
+                    PhoneNumber --> RequestOTP[Request OTP]
+                    RequestOTP --> EnterOTP[Enter OTP Code]
+                    EnterOTP --> VerifyOTP{Verify OTP}
+                    VerifyOTP -->|Invalid| RequestOTP
+                    VerifyOTP -->|Valid| ShowSeats[Show Available Seats]
+                end
+                
+                subgraph Seat Selection Flow
+                    ShowSeats --> SelectSeat[Select Seat]
+                    SelectSeat --> SeatPrice[Show Ticket Price]
+                    SeatPrice --> Confirm{Confirm Selection?}
+                    Confirm -->|No| SelectSeat
+                    Confirm -->|Yes| PassengerInfo[Enter Passenger Details]
+                end
+                
+                PassengerInfo --> Payment[Process Payment]
+                
+                subgraph Payment Flow
+                    Payment --> PaymentMethod{Select Payment Method}
+                    PaymentMethod -->|M-PESA| ProcessMPESA[Process M-PESA]
+                    PaymentMethod -->|Card| ProcessCard[Process Card Payment]
+                    ProcessMPESA & ProcessCard --> CheckPayment{Payment Status}
+                    CheckPayment -->|Failed| RetryPayment[Show Payment Error]
+                    CheckPayment -->|Success| CreateTicket[Create Ticket]
+                end
+                
+                RetryPayment --> Payment
+                CreateTicket --> ShowTicket[Display Ticket Details]
+                ShowTicket --> End[End]
+                
+                style Start fill:#d4e6f1
+                style Language fill:#d5f5e3
+                style ShowTicket fill:#d5f5e3
+                style End fill:#fadbd8
+                style Payment fill:#fff9c4
+                style VerifyOTP fill:#ffe0b2
+                style SearchTrips fill:#f8bbd0
+                
+                classDef processNode fill:#e3f2fd,stroke:#2196f3,stroke-width:2px
+                classDef decisionNode fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+                class SearchTrips,ShowTrips,SelectTrain,ShowCarriages,SelectCarriage processNode
+                class TripsAvailable,Confirm,PaymentMethod,CheckPayment decisionNode
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis',
+                rankSpacing: 50,
+                nodeSpacing: 50
+            }
+        });
+    </script>
+</body>
+</html> 

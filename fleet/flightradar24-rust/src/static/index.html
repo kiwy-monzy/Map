@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlightRadar24 gRPC - Rust Client</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e17; color: #e0e0e0; min-height: 100vh; }
+        .header { background: linear-gradient(135deg, #1a1f36 0%, #0d1225 100%); padding: 20px 30px; border-bottom: 1px solid #2a3050; display: flex; align-items: center; gap: 15px; }
+        .header h1 { font-size: 1.5rem; color: #fff; }
+        .header .badge { background: #e74c3c; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .btn { padding: 10px 18px; border: 1px solid #2a3050; border-radius: 8px; background: #1a1f36; color: #e0e0e0; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+        .btn:hover { background: #252b48; border-color: #3a4070; }
+        .btn.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+        .btn.primary { background: #e74c3c; border-color: #e74c3c; color: #fff; }
+        .btn.primary:hover { background: #c0392b; }
+        .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .stat-card { background: #1a1f36; border: 1px solid #2a3050; border-radius: 10px; padding: 15px; text-align: center; }
+        .stat-card .value { font-size: 1.8rem; font-weight: 700; color: #3b82f6; }
+        .stat-card .label { font-size: 0.75rem; color: #8892b0; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .flight-table { background: #1a1f36; border: 1px solid #2a3050; border-radius: 10px; overflow: hidden; }
+        .flight-table table { width: 100%; border-collapse: collapse; }
+        .flight-table th { background: #151a2e; padding: 12px 15px; text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #8892b0; border-bottom: 1px solid #2a3050; }
+        .flight-table td { padding: 10px 15px; border-bottom: 1px solid #1e2440; font-size: 0.85rem; }
+        .flight-table tr:hover { background: #1e2440; }
+        .status-badge { padding: 3px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 600; }
+        .status-airborne { background: rgba(46,204,113,0.15); color: #2ecc71; }
+        .status-ground { background: rgba(241,196,15,0.15); color: #f1c40f; }
+        .status-cruise { background: rgba(52,152,219,0.15); color: #3498db; }
+        .loading { text-align: center; padding: 60px; color: #8892b0; }
+        .loading .spinner { width: 40px; height: 40px; border: 3px solid #2a3050; border-top-color: #3b82f6; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 15px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .search-box { flex: 1; min-width: 200px; }
+        .search-box input { width: 100%; padding: 10px 15px; border: 1px solid #2a3050; border-radius: 8px; background: #1a1f36; color: #e0e0e0; font-size: 0.85rem; }
+        .search-box input:focus { outline: none; border-color: #3b82f6; }
+        .error-msg { background: rgba(231,76,60,0.15); border: 1px solid rgba(231,76,60,0.3); color: #e74c3c; padding: 12px 18px; border-radius: 8px; margin-bottom: 15px; }
+        .coord { color: #8892b0; font-family: monospace; font-size: 0.8rem; }
+        #last-update { color: #8892b0; font-size: 0.75rem; margin-left: auto; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>&#9992; FlightRadar24</h1>
+        <span class="badge">RUST gRPC</span>
+        <span id="last-update">Last update: --</span>
+    </div>
+
+    <div class="container">
+        <div class="stats-bar" id="stats-bar">
+            <div class="stat-card"><div class="value" id="stat-total">--</div><div class="label">Total Flights</div></div>
+            <div class="stat-card"><div class="value" id="stat-airborne">--</div><div class="label">Airborne</div></div>
+            <div class="stat-card"><div class="value" id="stat-ground">--</div><div class="label">On Ground</div></div>
+            <div class="stat-card"><div class="value" id="stat-cruise">--</div><div class="label">At Cruise</div></div>
+            <div class="stat-card"><div class="value" id="stat-airlines">--</div><div class="label">Airlines</div></div>
+            <div class="stat-card"><div class="value" id="stat-types">--</div><div class="label">Aircraft Types</div></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn active" onclick="loadFlights('live')">&#127758; Live Feed</button>
+            <button class="btn" onclick="loadFlights('tanzania')">&#127481;&#127475; Tanzania</button>
+            <button class="btn" onclick="loadFlights('atc')">&#9992; Air Tanzania</button>
+            <button class="btn" onclick="loadFlights('dar-out')">&#128747; DAR Outbound</button>
+            <button class="btn" onclick="loadFlights('dar-in')">&#128747; DAR Inbound</button>
+            <button class="btn" onclick="loadFlights('moroni')">&#127796; Moroni (HAH)</button>
+            <div class="search-box">
+                <input type="text" id="callsign-search" placeholder="Search by callsign (e.g. ATC210)..." onkeydown="if(event.key==='Enter')searchCallsign()">
+            </div>
+            <button class="btn primary" onclick="searchCallsign()">&#128269; Search</button>
+        </div>
+
+        <div id="error-container"></div>
+        <div id="flights-container">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Loading flights...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'live';
+
+        async function loadFlights(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.controls .btn:not(.primary)').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            showLoading();
+
+            const endpoints = {
+                'live':    '/api/tanzania/region',
+                'tanzania':'/api/tanzania/activity',
+                'atc':     '/api/tanzania/air-tanzania',
+                'dar-out': '/api/dar/outbound',
+                'dar-in':  '/api/dar/inbound',
+                'moroni':  '/api/moroni',
+            };
+
+            try {
+                const res = await fetch(endpoints[mode] || endpoints.live);
+                const json = await res.json();
+                if (json.success) {
+                    const flights = json.data.flights || json.data;
+                    renderFlights(Array.isArray(flights) ? flights : []);
+                    if (json.data.stats) renderStats(json.data.stats);
+                    else renderStatsFromFlights(Array.isArray(flights) ? flights : []);
+                } else {
+                    showError(json.error || 'Failed to load flights');
+                }
+            } catch (e) {
+                showError('Network error: ' + e.message);
+            }
+            document.getElementById('last-update').textContent = 'Last update: ' + new Date().toLocaleTimeString();
+        }
+
+        async function searchCallsign() {
+            const q = document.getElementById('callsign-search').value.trim();
+            if (!q) return;
+            showLoading();
+            try {
+                const res = await fetch('/api/flights/callsign/' + encodeURIComponent(q));
+                const json = await res.json();
+                if (json.success) {
+                    const flight = json.data;
+                    renderFlights(flight ? [flight] : []);
+                    renderStatsFromFlights(flight ? [flight] : []);
+                } else {
+                    showError(json.error || 'Flight not found');
+                }
+            } catch (e) {
+                showError('Network error: ' + e.message);
+            }
+        }
+
+        function renderFlights(flights) {
+            if (!flights || flights.length === 0) {
+                document.getElementById('flights-container').innerHTML = '<div class="loading"><p>No flights found in this area.</p></div>';
+                return;
+            }
+
+            let html = '<div class="flight-table"><table><thead><tr>';
+            html += '<th>#</th><th>Callsign</th><th>Flight</th><th>Route</th><th>Aircraft</th><th>Reg</th>';
+            html += '<th>Altitude</th><th>Speed</th><th>Squawk</th><th>Position</th><th>Source</th>';
+            html += '</tr></thead><tbody>';
+
+            flights.forEach((f, i) => {
+                const status = f.on_ground ? 'ground' : (f.altitude > 25000 ? 'cruise' : 'airborne');
+                const statusLabel = f.on_ground ? 'GND' : (f.altitude > 25000 ? 'CRZ' : 'AIR');
+                html += '<tr>';
+                html += `<td>${i + 1}</td>`;
+                html += `<td><strong>${esc(f.callsign || '--')}</strong></td>`;
+                html += `<td>${esc(f.flight_number || '--')}</td>`;
+                html += `<td>${esc(f.origin || '?')} &rarr; ${esc(f.destination || '?')}</td>`;
+                html += `<td>${esc(f.aircraft_type || '--')}</td>`;
+                html += `<td>${esc(f.registration || '--')}</td>`;
+                html += `<td><span class="status-badge status-${status}">${statusLabel}</span> ${f.altitude || 0} ft</td>`;
+                html += `<td>${f.speed || 0} kts</td>`;
+                html += `<td>${f.squawk || '--'}</td>`;
+                html += `<td class="coord">${(f.latitude || 0).toFixed(4)}, ${(f.longitude || 0).toFixed(4)}</td>`;
+                html += `<td>${esc(f.source || '--')}</td>`;
+                html += '</tr>';
+            });
+
+            html += '</tbody></table></div>';
+            document.getElementById('flights-container').innerHTML = html;
+        }
+
+        function renderStats(stats) {
+            document.getElementById('stat-total').textContent = stats.total_flights ?? '--';
+            document.getElementById('stat-airborne').textContent = stats.airborne ?? '--';
+            document.getElementById('stat-ground').textContent = stats.on_ground ?? '--';
+            document.getElementById('stat-cruise').textContent = stats.at_cruise ?? '--';
+            document.getElementById('stat-airlines').textContent = stats.unique_airlines ?? '--';
+            document.getElementById('stat-types').textContent = stats.unique_aircraft_types ?? '--';
+        }
+
+        function renderStatsFromFlights(flights) {
+            const s = {
+                total_flights: flights.length,
+                airborne: flights.filter(f => !f.on_ground).length,
+                on_ground: flights.filter(f => f.on_ground).length,
+                at_cruise: flights.filter(f => f.altitude > 25000).length,
+                unique_airlines: new Set(flights.map(f => (f.flight_number || '').slice(0, 2)).filter(Boolean)).size,
+                unique_aircraft_types: new Set(flights.map(f => f.aircraft_type).filter(Boolean)).size,
+            };
+            renderStats(s);
+        }
+
+        function showError(msg) {
+            document.getElementById('error-container').innerHTML = `<div class="error-msg">${esc(msg)}</div>`;
+            document.getElementById('flights-container').innerHTML = '';
+        }
+
+        function showLoading() {
+            document.getElementById('error-container').innerHTML = '';
+            document.getElementById('flights-container').innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading flights...</p></div>';
+        }
+
+        function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+        loadFlights('live');
+    </script>
+</body>
+</html>

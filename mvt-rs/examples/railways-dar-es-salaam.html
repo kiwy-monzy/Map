@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanzania Railways - Dar-es-Salaam</title>
+    <script src="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.js"></script>
+    <link href="https://unpkg.com/maplibre-gl@2.4.0/dist/maplibre-gl.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 100%;
+        }
+        .info-box {
+            position: absolute;
+            top: 10px;
+            left: 50px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            max-width: 300px;
+        }
+        .info-box h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .info-box p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div class="info-box">
+        <h2>Tanzania Railways</h2>
+        <p><strong>Location:</strong> Dar-es-Salaam</p>
+        <p><strong>Zoom:</strong> 10</p>
+        <p><strong>Data Source:</strong> OpenStreetMap Tanzania Railways</p>
+        <p>Total Features: 2,349 railway segments</p>
+    </div>
+
+    <script>
+        const map = new maplibregl.Map({
+            container: 'map',
+            style: {
+                version: 8,
+                sources: {
+                    'osm-raster': {
+                        type: 'raster',
+                        tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+                        tileSize: 256,
+                        maxzoom: 19
+                    },
+                    'public-src': {
+                        type: 'vector',
+                        tiles: ['http://127.0.0.1:5887/services/tiles/category/public/{z}/{x}/{y}.pbf'],
+                        maxzoom: 22
+                    }
+                },
+                layers: [
+                    {
+                        id: 'osm-layer',
+                        type: 'raster',
+                        source: 'osm-raster',
+                        minzoom: 0,
+                        maxzoom: 22
+                    },
+                    {
+                        id: 'railways-layer',
+                        source: 'public-src',
+                        'source-layer': 'railways_tz',
+                        type: 'line',
+                        paint: {
+                            'line-color': '#e74c3c',
+                            'line-width': [
+                                'interpolate',
+                                ['linear'],
+                                ['zoom'],
+                                5, 1,
+                                15, 3,
+                                22, 5
+                            ],
+                            'line-opacity': 0.8
+                        }
+                    },
+                    {
+                        id: 'cities-layer',
+                        source: 'public-src',
+                        'source-layer': 'cities_example',
+                        type: 'circle',
+                        paint: {
+                            'circle-color': '#3498db',
+                            'circle-radius': [
+                                'interpolate',
+                                ['linear'],
+                                ['zoom'],
+                                5, 2,
+                                15, 6,
+                                22, 10
+                            ],
+                            'circle-stroke-color': '#ffffff',
+                            'circle-stroke-width': 2,
+                            'circle-opacity': 0.7
+                        }
+                    }
+                ]
+            },
+            center: [39.2083, -6.7924],
+            zoom: 10
+        });
+
+        // Add interaction to show railway properties
+        map.on('click', 'railways-layer', function(e) {
+            const features = map.querySourceFeatures('public-src', {
+                sourceLayer: 'railways_tz'
+            });
+            
+            if (features.length > 0) {
+                const feature = features[0];
+                const popup = new maplibregl.Popup()
+                    .setLngLat(e.lngLat)
+                    .setHTML(`<strong>${feature.properties.name || 'Railway'}</strong><br/>Source: ${feature.properties.source || 'N/A'}`)
+                    .addTo(map);
+            }
+        });
+
+        // Change cursor to pointer when hovering over railways
+        map.on('mouseenter', 'railways-layer', function() {
+            map.getCanvas().style.cursor = 'pointer';
+        });
+        map.on('mouseleave', 'railways-layer', function() {
+            map.getCanvas().style.cursor = '';
+        });
+    </script>
+</body>
+</html>

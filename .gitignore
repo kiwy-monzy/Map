@@ -1,0 +1,43 @@
+# ===== Rust build artifacts =====
+target/
+**/target/
+
+# ===== Node =====
+node_modules/
+dist/
+
+# ===== Runtime data (large DBs, tile caches, uploads) =====
+data/
+**/data/
+*.db
+*.sqlite
+*.sqlite3
+tilecache/
+cache/
+uploads/
+session_cache.db
+
+# ===== Environment / secrets =====
+.env
+.env.local
+.env.*.local
+
+# ===== Logs =====
+*.log
+*.log.*
+
+# ===== Render/build output =====
+out/
+
+# ===== OS / editor junk =====
+.DS_Store
+desktop.ini
+Thumbs.db
+__pycache__/
+.qtcreator/
+*.pyproject.user
+
+# ===== Large model/binary bundles kept out of git =====
+models.zip
+bundle.safetensors
+bundle.bin

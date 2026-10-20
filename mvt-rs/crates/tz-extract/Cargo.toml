@@ -1,0 +1,22 @@
+[package]
+name = "tz-extract"
+version = "0.1.0"
+edition = "2021"
+description = "Extract Tanzania OSM admin tree, roads and buildings into a bundled data model"
+
+[dependencies]
+osm-io = { path = "../../../New folder (2)/crates/osm-io", default-features = false }
+rusqlite = { version = "0.36", features = ["bundled"] }
+bincode = "1.3"
+serde = { version = "1", features = ["derive"] }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+log = "0.4"
+simple_logger = "5"
+safetensors = "0.4"
+hashbrown = "0.14"
+serde_json = "1"
+
+[[bin]]
+name = "tz-extract"
+path = "src/main.rs"

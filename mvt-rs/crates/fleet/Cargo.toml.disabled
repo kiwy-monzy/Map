@@ -1,0 +1,26 @@
+# Workspace root for the fleet tracking crates so they share one target
+# directory and a single source of truth for the deps that agree across them.
+# Divergent deps (reqwest/tokio/thiserror/chrono/tracing differ in features or
+# major version between members) are intentionally left in each member crate.
+[workspace]
+resolver = "2"
+members = [
+    "bolt",
+    "marinetraffic",
+    "flightradar24-rust",
+    "fleet-lib",
+    "sgr",
+]
+
+[workspace.dependencies]
+# Internal crates.
+bolt = { path = "bolt", default-features = false }
+marinetraffic = { path = "marinetraffic", default-features = false }
+flightradar24-rust = { path = "flightradar24-rust", default-features = false }
+
+# Shared external deps (versions/features identical across the members below).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+prost = "0.13"
+prost-build = "0.13"

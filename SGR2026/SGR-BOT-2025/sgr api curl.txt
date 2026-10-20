@@ -1,0 +1,445 @@
+curl ^"https://sgrticket-api.trc.co.tz/TICIDIS/api/v1/Public/GetTripAssignedStations^" ^
+  -H ^"accept: application/json, text/plain, */*^" ^
+  -H ^"accept-language: en-US^" ^
+  -H ^"access-control-allow-origin: *^" ^
+  -H ^"authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIyMTM4NyIsInN1YiI6ImdlcmFsZG1pbGFuemkyMDAxQGdtYWlsLmNvbSIsIlVzZXJTdGF0aW9ucyI6IiIsIkxvZ2luVHlwZSI6IjIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJQdWJsaWMgQ3VzdG9tZXIiLCJleHAiOjE3Mzc2ODczMjAsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3QiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0In0.sfiT2OgH6Vn5ya9D3v1GQEAKBtlVKap-4p6J9ESH3zw^" ^
+  -H ^"content-md5: a956dcf27b84065fcd0e10a612d5e405^" ^
+  -H ^"content-type: application/json^" ^
+  -H ^"customheaderparam: 102.64.69.147^" ^
+  -H ^"dnt: 1^" ^
+  -H ^"origin: https://sgrticket.trc.co.tz^" ^
+  -H ^"priority: u=1, i^" ^
+  -H ^"referer: https://sgrticket.trc.co.tz/^" ^
+  -H ^"sec-ch-ua: ^\^"Not A(Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"132^\^", ^\^"Brave^\^";v=^\^"132^\^"^" ^
+  -H ^"sec-ch-ua-mobile: ?0^" ^
+  -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+  -H ^"sec-fetch-dest: empty^" ^
+  -H ^"sec-fetch-mode: cors^" ^
+  -H ^"sec-fetch-site: same-site^" ^
+  -H ^"sec-gpc: 1^" ^
+  -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36^"
+
+
+
+
+REPONSE
+{
+    "code": 200,
+    "ok": true,
+    "id": 0,
+    "page": 0,
+    "pageSize": 0,
+    "totalPages": 0,
+    "totalCount": 0,
+    "hasNext": false,
+    "hasPrevious": false,
+    "message": "GNRL100 - Success.",
+    "data": [
+        {
+            "id": 1,
+            "title": "Dar Es Salaam"
+        },
+        {
+            "id": 2,
+            "title": "Pugu"
+        },
+        {
+            "id": 3,
+            "title": "Soga"
+        },
+        {
+            "id": 4,
+            "title": "Ruvu"
+        },
+        {
+            "id": 5,
+            "title": "Ngerengere"
+        },
+        {
+            "id": 6,
+            "title": "Morogoro"
+        },
+        {
+            "id": 8,
+            "title": "Mkata"
+        },
+        {
+            "id": 9,
+            "title": "Kilosa"
+        },
+        {
+            "id": 11,
+            "title": "Kidete"
+        },
+        {
+            "id": 13,
+            "title": "Gulwe"
+        },
+        {
+            "id": 10,
+            "title": "Igandu"
+        },
+        {
+            "id": 12,
+            "title": "Dodoma"
+        }
+    ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+curl ^"https://sgrticket-api.trc.co.tz/TICIDIS/api/v1/Ticket/CreateTicket^" ^
+  -H ^"accept: application/json, text/plain, */*^" ^
+  -H ^"accept-language: en-US^" ^
+  -H ^"access-control-allow-origin: *^" ^
+  -H ^"authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIyMTM4NyIsInN1YiI6ImdlcmFsZG1pbGFuemkyMDAxQGdtYWlsLmNvbSIsIlVzZXJTdGF0aW9ucyI6IiIsIkxvZ2luVHlwZSI6IjIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJQdWJsaWMgQ3VzdG9tZXIiLCJleHAiOjE3Mzc2ODczMjAsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3QiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0In0.sfiT2OgH6Vn5ya9D3v1GQEAKBtlVKap-4p6J9ESH3zw^" ^
+  -H ^"content-md5: a956dcf27b84065fcd0e10a612d5e405^" ^
+  -H ^"content-type: application/json^" ^
+  -H ^"customheaderparam: 102.64.69.147^" ^
+  -H ^"dnt: 1^" ^
+  -H ^"origin: https://sgrticket.trc.co.tz^" ^
+  -H ^"priority: u=1, i^" ^
+  -H ^"referer: https://sgrticket.trc.co.tz/^" ^
+  -H ^"sec-ch-ua: ^\^"Not A(Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"132^\^", ^\^"Brave^\^";v=^\^"132^\^"^" ^
+  -H ^"sec-ch-ua-mobile: ?0^" ^
+  -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+  -H ^"sec-fetch-dest: empty^" ^
+  -H ^"sec-fetch-mode: cors^" ^
+  -H ^"sec-fetch-site: same-site^" ^
+  -H ^"sec-gpc: 1^" ^
+  -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36^" ^
+  --data-raw ^"^[^{^\^"departure^\^":^{^\^"boardingStationId^\^":1,^\^"landingStationId^\^":12,^\^"tripsTimeTableTrainsetId^\^":3767,^\^"accessKey^\^":^\^"3b5be393-c257-4060-96b2-8158fca3fa2b^\^",^\^"bookingType^\^":0,^\^"ticketTypeId^\^":4,^\^"passengerName^\^":^\^"Kiwy Monzy^\^",^\^"railwayCarId^\^":430,^\^"identityNo^\^":^\^"00000000000000000000^\^",^\^"phone^\^":^\^"737205292^\^",^\^"email^\^":^\^"geraldmilanzi2001^@gmail.com^\^",^\^"nationalityTypeId^\^":19,^\^"isDisabledPassenger^\^":false,^\^"hasLuggage^\^":false,^\^"status^\^":null,^\^"paymentTypeId^\^":96,^\^"luggageTypeId^\^":5,^\^"directionType^\^":0,^\^"payerInformation^\^":^{^\^"payerName^\^":^\^"Kiwy Monzy^\^",^\^"payerPhoneNumber^\^":^\^"737205292^\^",^\^"payerEmail^\^":^\^"geraldmilanzi2001^@gmail.com^\^",^\^"payerId^\^":null^}^},^\^"return^\^":null^}^]^"
+
+
+RESPONSE
+{
+    "code": 200,
+    "ok": true,
+    "id": 0,
+    "page": 0,
+    "pageSize": 0,
+    "totalPages": 0,
+    "totalCount": 0,
+    "hasNext": false,
+    "hasPrevious": false,
+    "message": "GNRL100 - Success.",
+    "data": {
+        "pnr": "PNR0001948e8a5ce500",
+        "ticketsNo": [
+            "TRC0001948e8a5d5400"
+        ]
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+curl ^"https://sgrticket-api.trc.co.tz/TICIDIS/api/v1/Ticket/CreateTicketBill^" ^
+  -H ^"accept: application/json, text/plain, */*^" ^
+  -H ^"accept-language: en-US^" ^
+  -H ^"access-control-allow-origin: *^" ^
+  -H ^"authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIyMTM4NyIsInN1YiI6ImdlcmFsZG1pbGFuemkyMDAxQGdtYWlsLmNvbSIsIlVzZXJTdGF0aW9ucyI6IiIsIkxvZ2luVHlwZSI6IjIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJQdWJsaWMgQ3VzdG9tZXIiLCJleHAiOjE3Mzc2ODczMjAsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3QiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0In0.sfiT2OgH6Vn5ya9D3v1GQEAKBtlVKap-4p6J9ESH3zw^" ^
+  -H ^"content-md5: a956dcf27b84065fcd0e10a612d5e405^" ^
+  -H ^"content-type: application/json^" ^
+  -H ^"customheaderparam: 102.64.69.147^" ^
+  -H ^"dnt: 1^" ^
+  -H ^"origin: https://sgrticket.trc.co.tz^" ^
+  -H ^"priority: u=1, i^" ^
+  -H ^"referer: https://sgrticket.trc.co.tz/^" ^
+  -H ^"sec-ch-ua: ^\^"Not A(Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"132^\^", ^\^"Brave^\^";v=^\^"132^\^"^" ^
+  -H ^"sec-ch-ua-mobile: ?0^" ^
+  -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+  -H ^"sec-fetch-dest: empty^" ^
+  -H ^"sec-fetch-mode: cors^" ^
+  -H ^"sec-fetch-site: same-site^" ^
+  -H ^"sec-gpc: 1^" ^
+  -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36^" ^
+  --data-raw ^"^{^\^"payerInformation^\^":^{^\^"payerName^\^":^\^"Kiwy Monzy^\^",^\^"payerPhoneNumber^\^":^\^"737205292^\^",^\^"payerEmail^\^":^\^"geraldmilanzi2001^@gmail.com^\^",^\^"payerId^\^":null^},^\^"paymentItems^\^":^[^{^\^"identifier^\^":^\^"TRC0001948e8a5d5400^\^",^\^"price^\^":31000^}^],^\^"issuedDevice^\^":null,^\^"issuedBy^\^":null,^\^"groupReference^\^":^\^"PNR0001948e8a5ce500^\^"^}^"
+
+
+
+
+REPONSE
+
+{
+    "code": 200,
+    "ok": true,
+    "id": 0,
+    "page": 0,
+    "pageSize": 0,
+    "totalPages": 0,
+    "totalCount": 0,
+    "hasNext": false,
+    "hasPrevious": false,
+    "message": "GNRL100 - Success.",
+    "data": {
+        "billId": "TRC-Pay012524061eb6875376974fc1b1e7271bbc692d03",
+        "expireDate": "2025-01-25T14:45:53.8082439+03:00",
+        "paymentRequired": true,
+        "pnrAndTicketsNoOut": {
+            "pnr": "PNR0001948e8a5ce500",
+            "ticketsNo": [
+                "TRC0001948e8a5d5400"
+            ]
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+curl ^"https://sgrticket-api.trc.co.tz/TICIDIS/api/v1/Gepg/PushToPay/Operators^" ^
+  -H ^"accept: application/json, text/plain, */*^" ^
+  -H ^"accept-language: en-US^" ^
+  -H ^"access-control-allow-origin: *^" ^
+  -H ^"authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIyMTM4NyIsInN1YiI6ImdlcmFsZG1pbGFuemkyMDAxQGdtYWlsLmNvbSIsIlVzZXJTdGF0aW9ucyI6IiIsIkxvZ2luVHlwZSI6IjIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJQdWJsaWMgQ3VzdG9tZXIiLCJleHAiOjE3Mzc2ODczMjAsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3QiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0In0.sfiT2OgH6Vn5ya9D3v1GQEAKBtlVKap-4p6J9ESH3zw^" ^
+  -H ^"content-md5: a956dcf27b84065fcd0e10a612d5e405^" ^
+  -H ^"content-type: application/json^" ^
+  -H ^"customheaderparam: 102.64.69.147^" ^
+  -H ^"dnt: 1^" ^
+  -H ^"origin: https://sgrticket.trc.co.tz^" ^
+  -H ^"priority: u=1, i^" ^
+  -H ^"referer: https://sgrticket.trc.co.tz/^" ^
+  -H ^"sec-ch-ua: ^\^"Not A(Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"132^\^", ^\^"Brave^\^";v=^\^"132^\^"^" ^
+  -H ^"sec-ch-ua-mobile: ?0^" ^
+  -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+  -H ^"sec-fetch-dest: empty^" ^
+  -H ^"sec-fetch-mode: cors^" ^
+  -H ^"sec-fetch-site: same-site^" ^
+  -H ^"sec-gpc: 1^" ^
+  -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36^"
+
+REPONSE
+
+{
+    "code": 200,
+    "ok": true,
+    "id": 0,
+    "page": 0,
+    "pageSize": 0,
+    "totalPages": 0,
+    "totalCount": 0,
+    "hasNext": false,
+    "hasPrevious": false,
+    "message": "GNRL100 - Success.",
+    "data": [
+        {
+            "code": "PSP001",
+            "name": "Tigo"
+        },
+        {
+            "code": "PSP002",
+            "name": "Vodacom"
+        },
+        {
+            "code": "PSP003",
+            "name": "Airtel"
+        },
+        {
+            "code": "PSP004",
+            "name": "Halotel"
+        },
+        {
+            "code": "PSP005",
+            "name": "TTCL"
+        }
+    ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+curl ^"https://sgrticket-api.trc.co.tz/TICIDIS/api/v1/Ticket/GetControlNumberByBilldId/TRC-Pay012524061eb6875376974fc1b1e7271bbc692d03^" ^
+  -H ^"accept: application/json, text/plain, */*^" ^
+  -H ^"accept-language: en-US^" ^
+  -H ^"access-control-allow-origin: *^" ^
+  -H ^"authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIyMTM4NyIsInN1YiI6ImdlcmFsZG1pbGFuemkyMDAxQGdtYWlsLmNvbSIsIlVzZXJTdGF0aW9ucyI6IiIsIkxvZ2luVHlwZSI6IjIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJQdWJsaWMgQ3VzdG9tZXIiLCJleHAiOjE3Mzc2ODczMjAsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3QiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0In0.sfiT2OgH6Vn5ya9D3v1GQEAKBtlVKap-4p6J9ESH3zw^" ^
+  -H ^"content-md5: a956dcf27b84065fcd0e10a612d5e405^" ^
+  -H ^"content-type: application/json^" ^
+  -H ^"customheaderparam: 102.64.69.147^" ^
+  -H ^"dnt: 1^" ^
+  -H ^"origin: https://sgrticket.trc.co.tz^" ^
+  -H ^"priority: u=1, i^" ^
+  -H ^"referer: https://sgrticket.trc.co.tz/^" ^
+  -H ^"sec-ch-ua: ^\^"Not A(Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"132^\^", ^\^"Brave^\^";v=^\^"132^\^"^" ^
+  -H ^"sec-ch-ua-mobile: ?0^" ^
+  -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+  -H ^"sec-fetch-dest: empty^" ^
+  -H ^"sec-fetch-mode: cors^" ^
+  -H ^"sec-fetch-site: same-site^" ^
+  -H ^"sec-gpc: 1^" ^
+  -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36^" ^
+  --data-raw ^"^{^}^"
+
+
+{
+    "code": 200,
+    "ok": true,
+    "id": 0,
+    "page": 0,
+    "pageSize": 0,
+    "totalPages": 0,
+    "totalCount": 0,
+    "hasNext": false,
+    "hasPrevious": false,
+    "message": "GNRL100 - Success.",
+    "data": "987260395778"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+curl ^"https://sgrticket-api.trc.co.tz/TICIDIS/api/v1/Ticket/CancelBillPayment/TRC-Pay012524061eb6875376974fc1b1e7271bbc692d03^" ^
+  -H ^"accept: application/json, text/plain, */*^" ^
+  -H ^"accept-language: en-US^" ^
+  -H ^"access-control-allow-origin: *^" ^
+  -H ^"authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIyMTM4NyIsInN1YiI6ImdlcmFsZG1pbGFuemkyMDAxQGdtYWlsLmNvbSIsIlVzZXJTdGF0aW9ucyI6IiIsIkxvZ2luVHlwZSI6IjIiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJQdWJsaWMgQ3VzdG9tZXIiLCJleHAiOjE3Mzc2ODczMjAsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3QiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0In0.sfiT2OgH6Vn5ya9D3v1GQEAKBtlVKap-4p6J9ESH3zw^" ^
+  -H ^"content-md5: a956dcf27b84065fcd0e10a612d5e405^" ^
+  -H ^"content-type: application/json^" ^
+  -H ^"customheaderparam: 102.64.69.147^" ^
+  -H ^"dnt: 1^" ^
+  -H ^"origin: https://sgrticket.trc.co.tz^" ^
+  -H ^"priority: u=1, i^" ^
+  -H ^"referer: https://sgrticket.trc.co.tz/^" ^
+  -H ^"sec-ch-ua: ^\^"Not A(Brand^\^";v=^\^"8^\^", ^\^"Chromium^\^";v=^\^"132^\^", ^\^"Brave^\^";v=^\^"132^\^"^" ^
+  -H ^"sec-ch-ua-mobile: ?0^" ^
+  -H ^"sec-ch-ua-platform: ^\^"Windows^\^"^" ^
+  -H ^"sec-fetch-dest: empty^" ^
+  -H ^"sec-fetch-mode: cors^" ^
+  -H ^"sec-fetch-site: same-site^" ^
+  -H ^"sec-gpc: 1^" ^
+  -H ^"user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36^" ^
+  --data-raw ^"^{^}^"
+
+
+reonse
+
+{
+    "code": 200,
+    "ok": true,
+    "id": 0,
+    "page": 0,
+    "pageSize": 0,
+    "totalPages": 0,
+    "totalCount": 0,
+    "hasNext": false,
+    "hasPrevious": false,
+    "message": "GNRL100 - Success.",
+    "data": {
+        "pnr": "PNR0001948e8a5ce500",
+        "ticketsNo": [
+            "TRC0001948e8a5d5400"
+        ]
+    }
+}

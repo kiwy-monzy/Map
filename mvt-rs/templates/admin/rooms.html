@@ -1,0 +1,58 @@
+{% extends "admin/layout_admin.html" %} {% block admin_content %}
+
+<div class="flex justify-between items-center mb-6">
+  <h1 class="title">WebRTC Rooms</h1>
+  <div class="text-sm text-zinc-500">
+    <span id="summary">—</span>
+    <span class="ml-2 inline-flex items-center"><span class="w-2 h-2 rounded-full bg-emerald-500 mr-1"></span>live</span>
+  </div>
+</div>
+
+<div class="box mb-4">
+  <p class="text-sm text-zinc-600 dark:text-zinc-300">
+    Active signaling rooms on this server (<code>/rtc/ws</code>). Each member is a connected
+    client (browser/Tauri video tab or native egui peer) with its stable peer id.
+  </p>
+</div>
+
+<div id="rooms" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+<div id="empty" class="box text-center text-zinc-500 hidden">No active rooms.</div>
+
+<script>
+(function () {
+  const el = document.getElementById('rooms');
+  const empty = document.getElementById('empty');
+  const summary = document.getElementById('summary');
+  function esc(s){const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+  async function tick() {
+    try {
+      const r = await fetch('/admin/rooms/data', { credentials: 'include' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      summary.textContent = (d.room_count||0) + ' room(s) · ' + (d.member_count||0) + ' connected';
+      const rooms = d.rooms || [];
+      empty.classList.toggle('hidden', rooms.length !== 0);
+      el.innerHTML = rooms.map(room => `
+        <div class="box">
+          <h3 class="subtitle mb-2"><i class="fas fa-door-open mr-2"></i>${esc(room.room)}
+            <span class="text-xs text-zinc-500">(${room.members.length})</span></h3>
+          <ul class="space-y-1 text-sm">
+            ${room.members.map(m => `
+              <li class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 grid place-items-center text-xs">
+                  ${esc((m.name||'?').slice(0,1).toUpperCase())}</span>
+                <span class="font-medium">${esc(m.name)}</span>
+                <code class="text-[11px] text-zinc-500 ml-auto">${esc(m.peer.slice(0,8))}</code>
+              </li>`).join('')}
+          </ul>
+        </div>`).join('');
+    } catch (e) {
+      summary.textContent = 'error: ' + e.message;
+    }
+  }
+  tick();
+  setInterval(tick, 2000);
+})();
+</script>
+
+{% endblock %}

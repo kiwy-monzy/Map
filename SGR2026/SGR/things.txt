@@ -1,0 +1,1 @@
+Data: {'greetings': 'Hy', 'chat_id': '255737205292', 'lang': 'sw'}

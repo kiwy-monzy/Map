@@ -1,0 +1,33 @@
+[package]
+name = "bolt_rust"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+base64 = "0.22.1"
+chrono = { version = "0.4.41", features = ["serde"] }
+diesel = { version = "2.2.12", features = ["r2d2", "postgres", "chrono"] }
+dotenv = "0.15.0"
+inquire = "0.7.5"
+r2d2 = "0.8.10"
+openssl = { version = "0.10.73", features = ["vendored"] }
+reqwest = { version = "0.12.23", features = ["json", "rustls-tls"] }
+rocket = { version = "0.5.1", features = ["json"] }
+serde = "1.0.219"
+serde_derive = "1.0.219"
+serde_json = "1.0.142"
+tokio = { version = "1.47.1", features = ["macros", "rt-multi-thread"] }
+uuid = { version = "1.18.0", features = ["v4"] }
+tonic = "0.13.1"
+prost = "0.13.5"
+
+[[bin]]
+name = "bolt_rust"
+path = "src/main.rs"
+
+[[bin]]
+name = "grpc_client"
+path = "src/grpc_client.rs"
+
+[build-dependencies]
+tonic-build = "0.13.1"

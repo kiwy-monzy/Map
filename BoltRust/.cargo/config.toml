@@ -1,0 +1,14 @@
+# Windows MSVC: invoke the linker by absolute path. msys64/Git/usr/bin ship a
+# GNU coreutils `link.exe` that shadows MSVC's `link.exe` on PATH and fails
+# every build-script link ("link: extra operand ..."). An absolute path
+# bypasses PATH lookup, so plain `cargo build`/`cargo run` work from any shell.
+[target.x86_64-pc-windows-msvc]
+linker = "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/link.exe"
+# Plain shells have no vcvars `LIB`, so the MSVC linker can't find the
+# Windows libs (LNK1181 kernel32.lib). Feed the three lib dirs as link
+# search paths instead of requiring a Developer Prompt for every build.
+rustflags = [
+  "-L", "native=C:/Program Files (x86)/Windows Kits/10/lib/10.0.26100.0/um/x64",
+  "-L", "native=C:/Program Files (x86)/Windows Kits/10/lib/10.0.26100.0/ucrt/x64",
+  "-L", "native=C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/lib/x64",
+]

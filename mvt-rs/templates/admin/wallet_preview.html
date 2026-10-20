@@ -1,0 +1,20 @@
+{% extends "admin/layout_admin.html" %} {% block admin_content %}
+
+<div class="flex justify-between items-center mb-6">
+  <h1 class="title">Preview &middot; {{ id }}</h1>
+  <a class="button__outline" href="/admin/wallet"><i class="fas fa-arrow-left mr-1"></i>Back</a>
+</div>
+
+<form method="post" action="/admin/wallet/sign">
+  <div class="box mb-4">
+    <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-3">
+      Edit the <code>pass.json</code> below and sign it into a downloadable <code>.pkpass</code>.
+    </p>
+    <input type="hidden" name="filename" value="{{ id }}" />
+    <textarea name="pass_json" spellcheck="false"
+      class="w-full h-[60vh] font-mono text-xs p-3 rounded border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900">{{ pass_json }}</textarea>
+  </div>
+  <button class="button" type="submit"><i class="fas fa-signature mr-1"></i>Sign &amp; download</button>
+</form>
+
+{% endblock %}

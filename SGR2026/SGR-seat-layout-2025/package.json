@@ -1,0 +1,37 @@
+{
+  "name": "seat-layout",
+  "version": "1.0.0",
+  "description": "A Node.js module for generating and managing train seat layouts",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "seat-layout",
+    "train",
+    "seating",
+    "canvas",
+    "node"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "canvas": "^3.0.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "whatsapp-cloud-api": "^0.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "files": [
+    "src/",
+    "images/",
+    "index.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

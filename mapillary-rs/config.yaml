@@ -1,0 +1,23 @@
+# mapillary-rs configuration — LOCAL ONLY, git-ignored, never commit.
+# Template with docs: config.example.yaml
+
+client_token: "MLY|4690399437648324|de87555bb6015affa20c3df794ebab15"
+
+tokens:
+  primary: "MLY|4690399437648324|de87555bb6015affa20c3df794ebab15"
+  api_key: "MLY|24235641766046915|000d3d2e3e39d1df6841a80d7d647f4d"
+  spare: "MLY|4100327730013843|5bb78b81720791946a9a7b956c57b7cf"
+  original: "MLY|4756369651124824|daee50b6cb15570a90b6a151bbd97bf3"
+
+oauth:
+  client_id: "4690399437648324"
+  client_secret: ""
+  redirect_uri: "http://localhost:8080/callback"
+  scopes: ["read"]
+
+defaults:
+  bbox: [24.70, 59.40, 24.85, 59.45]
+  zoom: 14
+  max_images: 5
+
+assets_dir: "assets"

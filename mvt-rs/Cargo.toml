@@ -1,0 +1,108 @@
+# Cargo workspace: the main `mvt-server` crate lives at the repo root; sibling
+# crates (the mapbox 3D building importer, the Tauri desktop viewer) live under
+# `crates/`. Build the main server with `cargo build -p mvt-server`, or build a
+# specific side crate with `cargo build -p <name>`.
+[workspace]
+members = [
+    ".",
+    "crates/applewallet",
+    "crates/mapbox-3d-builder",
+    "crates/tauri-viewer/src-tauri",
+    "crates/tz-extract",
+    "crates/fleet/bolt",
+    "crates/fleet/fleet-lib",
+    "crates/fleet/flightradar24-rust",
+    "crates/fleet/marinetraffic",
+]
+exclude = ["crates/fleet/sgr"]
+resolver = "2"
+
+# Shared deps inherited by the fleet/* member crates.
+[workspace.dependencies]
+bolt = { path = "crates/fleet/bolt", default-features = false }
+marinetraffic = { path = "crates/fleet/marinetraffic", default-features = false }
+flightradar24-rust = { path = "crates/fleet/flightradar24-rust", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+prost = "0.13"
+prost-build = "0.13"
+
+[package]
+name = "mvt-server"
+version = "0.19.1"
+edition = "2024"
+authors = ["Jose Jachuf <jjachuf@gmail.com>"]
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+uuid = { version = "1.23", features = ["v4", "fast-rng"] }
+bytes = "1.11"
+argon2 = { version = "0.5", features = ["std"] }
+askama = "0.16"
+thiserror = "2"
+base64 = "0.22"
+time = { version = "0.3", features = ["serde"] }
+jsonwebtoken = { version = "10.3", features = ["rust_crypto"] }
+
+salvo = { version = "0.93", features = ["affix-state", "cors", "logging", "cache", "basic-auth", "jwt-auth", "sse", "serve-static", "session", "rate-limiter", "test", "websocket"] }
+tokio = { version = "1", features = ["macros", "signal", "rt-multi-thread"] }
+tracing = "0.1"
+tracing-subscriber = {version="0.3", features = ["json", "env-filter"] }
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+# sqlx = { version = "0.9", features = [ "runtime-tokio-rustls" , "postgres", "sqlite", "migrate" ] }
+sqlx = { version = "0.9", features = [ "runtime-tokio", "tls-rustls-aws-lc-rs", "postgres", "sqlite", "migrate" ] }
+
+
+
+redis = { version = "1.2", features = ["tokio-comp"] }
+bb8 = "0.9"
+bb8-redis = "0.26"
+include_dir = {version = "0.7.4", features = ["glob"] }
+regex = "1.12"
+html-escape = "0.2"
+config = "0.15"
+
+fluent = "0.17"
+fluent-syntax = "0.12"
+fluent-bundle = "0.16.0"
+intl-memoizer = "0.5.3"
+unic-langid = "0.9"
+accept-language = "3.1"
+
+maplibre-legend = "0.5.0"
+# maplibre-legend = { path = "../maplibre-legend"}
+
+tokio-stream = { version = "0.1", features = ["net"] }
+prometheus = "0.14"
+sysinfo = { version = "0.39", features = [] }
+futures = "0.3"
+libc = "0.2"
+mime_guess = "2.0.5"
+clap = { version = "4.6", features = ["derive"] }
+mlua = { version = "0.11", features = ["lua55", "vendored", "send"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip"] }
+bincode = "1.3"
+
+fleet-lib = { path = "crates/fleet/fleet-lib" }
+bolt = { path = "crates/fleet/bolt" }
+applewallet = { path = "crates/applewallet" }
+
+[[test]]
+name = "integration"
+path = "tests/integration/main.rs"
+
+[build-dependencies]
+
+
+[profile.release]
+# opt-level = 'z' # Optimize for size
+# lto = true
+# codegen-units = 1
+
+lto = true
+strip = true
+opt-level = 's'
+codegen-units = 3

@@ -1,0 +1,17 @@
+{
+    "files": [
+        "app.py",
+        "data.qrc",
+        "form.ui",
+        "logger.py",
+        "media.py",
+        "seats.py",
+        "test_data.py",
+        "sample.py",
+        "sgrapi/test.py",
+        "sgrapi/__init__.py",
+        "medula/__init__.py",
+        "models/__init__.py",
+        "utilities/__init__.py"
+    ]
+}

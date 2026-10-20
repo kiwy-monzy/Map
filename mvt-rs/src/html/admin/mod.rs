@@ -1,0 +1,14 @@
+pub mod catalog;
+pub mod categories;
+pub mod dashboard;
+pub mod database;
+pub mod geodata;
+pub mod fleet;
+pub mod groups;
+pub mod plugins;
+pub mod raster;
+pub mod rooms;
+pub mod settings;
+pub mod styles;
+pub mod users;
+pub mod wallet;

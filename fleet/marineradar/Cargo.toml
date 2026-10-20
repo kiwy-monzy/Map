@@ -1,0 +1,18 @@
+[package]
+name = "marineradar"
+version = "0.1.0"
+edition = "2021"
+description = "Renderer-agnostic vessel marker geometry and styling for AIS / marine-radar map displays."
+license = "MIT OR Apache-2.0"
+keywords = ["ais", "marine", "vessel", "map", "radar"]
+categories = ["science::geo"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
+# Optional: build a `Vessel` straight from a marinetraffic `ShipMarker`.
+marinetraffic = { path = "../marinetraffic", optional = true }
+
+[features]
+default = []
+serde = ["dep:serde"]
+marinetraffic = ["dep:marinetraffic"]

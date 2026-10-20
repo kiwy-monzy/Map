@@ -1,0 +1,28 @@
+{
+  "order_handle": {},
+  "stage": "category_selection",
+  "pickup_stop": {
+    "lat": -6.7779841329255976,
+    "lng": 39.223794220221301
+  },
+  "viewport": {
+    "south_west": {
+      "lat": -6.7965161420869675,
+      "lng": 39.213106222450733
+    },
+    "north_east": {
+      "lng": 39.225099720060825,
+      "lat": -6.7707411152210293
+    }
+  },
+  "destination_stops": [
+    {
+      "lng": 39.215254999999999,
+      "lat": -6.7812789999999996
+    }
+  ],
+  "payment_method": {
+    "type": "default",
+    "id": "cash"
+  }
+}

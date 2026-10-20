@@ -1,0 +1,129 @@
+<div class="overflow-auto mt-4 rounded-lg">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">{{ translate["category"] }}</th>
+        <th scope="col">{{ translate["name"] }}</th>
+        <th scope="col">{{ translate["description"] }}</th>
+        <th scope="col">Url</th>
+        <th scope="col"></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for style in styles %}
+      <tr>
+        <td>
+          <span class="font-semibold">{{ style.category.name }}</span>
+        </td>
+        <td>{{ style.name }}</td>
+        <td>{{ style.description }}</td>
+        <td class="text-blue-500">
+          <span id="url-{{ style.category.name }}:{{ style.name }}">
+            <span class="server"></span>/services/styles/{{ style.category.name
+            }}:{{ style.name }}
+          </span>
+        </td>
+
+        <td class="text-right relative">
+          <div class="flex justify-end">
+            <div class="relative" data-dropdown="{{ style.id }}">
+              <button
+                type="button"
+                class="flex items-center justify-center w-10 h-10 rounded bg-zinc-100 text-zinc-900 hover:bg-zinc-200"
+                onclick="toggleDropdown('{{ style.id }}')"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <i class="fas fa-ellipsis-h"></i>
+              </button>
+
+              <div
+                id="dropdown-menu-{{ style.id }}"
+                class="hidden absolute right-0 mt-2 w-48 bg-white border border-zinc-200 rounded shadow-lg text-sm z-999"
+                role="menu"
+                aria-label="Actions menu"
+              >
+                <ul class="py-1">
+                  <li>
+                    <button
+                      type="button"
+                      class="w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center space-x-2"
+                      onclick="copyToClipboard('url-{{ style.category.name }}:{{ style.name }}'); closeDropdown('{{ style.id }}')"
+                      role="menuitem"
+                    >
+                      <span class="w-5"><i class="fas fa-copy"></i></span>
+                      <span>{{ translate["copy"] }}</span>
+                    </button>
+                  </li>
+
+                  <li>
+                    <a
+                      class="block px-3 py-2 hover:bg-gray-50 items-center space-x-2"
+                      href="/services/legends/{{ style.category.name }}:{{ style.name }}?has_label=true"
+                      target="_blank"
+                      role="menuitem"
+                      onclick="closeDropdown('{{ style.id }}')"
+                    >
+                      <span class="w-5"><i class="fas fa-map-signs"></i></span>
+                      <span>{{ translate["legends"] }}</span>
+                    </a>
+                  </li>
+
+                  <li>
+                    {% if style.is_map() %}
+                    <a
+                      class="block px-3 py-2 hover:bg-gray-50 items-center space-x-2"
+                      href="/mapview/{{ style.id }}"
+                      target="_blank"
+                      role="menuitem"
+                      onclick="closeDropdown('{{ style.id }}')"
+                    >
+                      <span class="w-5"><i class="fas fa-map"></i></span>
+                      <span>{{ translate["map"] }}</span>
+                    </a>
+                    {% else %}
+                    <div class="block w-full text-left px-3 py-2 items-center space-x-2 text-gray-400 cursor-not-allowed">
+                      <span class="w-5"><i class="fas fa-map"></i></span>
+                      <span>{{ translate["map"] }}</span>
+                    </div>
+                    {% endif %}
+                  </li>
+
+                  {% if let Some(current_user) = self.current_user %}
+                    {% if current_user.is_admin() %}
+                  <li>
+                    <a
+                      class="block px-3 py-2 hover:bg-gray-50 items-center space-x-2"
+                      href="/admin/styles/edit/{{ style.id }}"
+                      role="menuitem"
+                      onclick="closeDropdown('{{ style.id }}')"
+                    >
+                      <span class="w-5"><i class="fas fa-pen"></i></span>
+                      <span>{{ translate["edit"] }}</span>
+                    </a>
+                  </li>
+
+                  <li>
+                    <a
+                      class="block px-3 py-2 hover:bg-red-50 text-red-600 items-center space-x-2"
+                      href="/admin/styles/delete/{{ style.id }}"
+                      onclick="if(!confirm('{{ translate["confirm-delete-style"] }}')) return false; closeDropdown('{{ style.id }}')"
+                      role="menuitem"
+                    >
+                      <span class="w-5"><i class="fas fa-trash"></i></span>
+                      <span>{{ translate["delete"] }}</span>
+                    </a>
+                  </li>
+                    {% endif %}
+                  {% endif %}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </td>
+
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

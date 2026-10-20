@@ -1,0 +1,17 @@
+[package]
+name = "fleet-lib"
+version = "0.1.0"
+edition = "2021"
+description = "Unified fleet library wrapping Bolt (vehicle), Marine, and Flight tracking"
+
+[dependencies]
+bolt = { path = "../bolt/bolt" }
+marinetraffic = { path = "../marinetraffic" }
+flightradar24-rust = { path = "../flightradar24-rust" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "macros"], default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+thiserror = "2"
+tracing = { version = "0.1", default-features = false }
+chrono = { version = "0.4", features = ["serde"], default-features = false }

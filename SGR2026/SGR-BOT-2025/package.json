@@ -1,0 +1,35 @@
+{
+  "name": "hello_world",
+  "version": "1.0.0",
+  "description": "Sample Lambda for WhatsApp and Amazon Lex chatbot integration",
+  "main": "app.js",
+  "repository": "https://github.com/awslabs/aws-sam-cli/tree/develop/samcli/local/init/templates/cookiecutter-aws-sam-hello-nodejs",
+  "author": "Rashed Talukder",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-lex-runtime-v2": "^3.226.0",
+    "aws-serverless-express": "3.4.0",
+    "axios": "^1.7.9",
+    "body-parser": "^1.20.3",
+    "canvas": "^3.1.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-x-hub": "1.0.4",
+    "form-data": "^4.0.1",
+    "node-fetch": "^2.7.0",
+    "sqlite3": "^5.1.7",
+    "uuid": "9.0.0"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "test": "cross-env NODE_ENV=test mocha tests/unit/",
+    "dev": "nodemon --inspect app.js"
+  },
+  "devDependencies": {
+    "aws-sdk": "^2.1281.0",
+    "chai": "^4.3.7",
+    "cross-env": "^7.0.3",
+    "mocha": "^10.2.0",
+    "nodemon": "^3.1.9"
+  }
+}

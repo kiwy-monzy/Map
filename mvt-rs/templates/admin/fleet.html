@@ -1,0 +1,149 @@
+{% extends "admin/layout_admin.html" %} {% block admin_content %}
+
+<div class="flex justify-between items-center mb-6">
+  <h1 class="title">Fleet</h1>
+  <div class="flex gap-2">
+    <a class="button__outline" href="/services/fleet/live.json" target="_blank">
+      <i class="fas fa-code"></i> live.json
+    </a>
+    <a class="button__outline" href="/services/fleet/style.json" target="_blank">
+      <i class="fas fa-map"></i> style.json
+    </a>
+  </div>
+</div>
+
+{% if let Some(msg) = flash %}
+<div class="box mb-4 {% if flash_kind == "error" %}border-l-4 border-red-500{% else if flash_kind == "success" %}border-l-4 border-emerald-500{% else %}border-l-4 border-sky-500{% endif %}">
+  <div class="text-sm">{{ msg }}</div>
+</div>
+{% endif %}
+
+<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_360px] gap-5">
+  <section class="box !p-0 overflow-hidden">
+    <div id="fleet-map" class="h-[640px] min-h-[520px] w-full bg-zinc-950"></div>
+  </section>
+
+  <aside class="space-y-4">
+    <div class="box">
+      <h2 class="subtitle mb-3"><i class="fas fa-satellite-dish mr-2"></i>Live sources</h2>
+      <div class="grid grid-cols-3 gap-2 text-center text-sm">
+        <div class="rounded bg-zinc-800 p-3">
+          <div class="font-semibold text-amber-300">FlightRadar24</div>
+          <div class="text-xs text-zinc-400">aircraft (public)</div>
+        </div>
+        <div class="rounded bg-zinc-800 p-3">
+          <div class="font-semibold text-sky-300">MarineTraffic</div>
+          <div class="text-xs text-zinc-400">vessels (public)</div>
+        </div>
+        <div class="rounded bg-zinc-800 p-3">
+          <div class="font-semibold {% if bolt_logged_in %}text-emerald-300{% else %}text-zinc-500{% endif %}">Bolt</div>
+          <div class="text-xs text-zinc-400">
+            {% if bolt_logged_in %}logged in{% else %}not logged in{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2 class="subtitle mb-3"><i class="fas fa-id-badge mr-2"></i>Bolt account</h2>
+      {% if bolt_logged_in %}
+        <p class="text-sm text-emerald-300 mb-3">
+          <i class="fas fa-check-circle"></i> Connected. Bolt vehicles appear in the public fleet tile API.
+        </p>
+        <form method="post" action="/admin/fleet/bolt/logout">
+          <button type="submit" class="button__outline w-full">
+            <i class="fas fa-sign-out-alt"></i> Disconnect
+          </button>
+        </form>
+      {% else if let Some(phone) = bolt_pending_phone %}
+        <p class="text-sm text-amber-200 mb-2">
+          Code sent to <code>{{ phone }}</code>
+          {% if let Some(ch) = bolt_pending_channel %} via <strong>{{ ch }}</strong>{% endif %}.
+        </p>
+        <form method="post" action="/admin/fleet/bolt/confirm" class="space-y-3">
+          <label class="block text-sm">
+            Verification code
+            <input type="text" name="code" inputmode="numeric" pattern="[0-9]*"
+                   class="input mt-1" required autofocus
+                   placeholder="Enter the 4-6 digit code">
+          </label>
+          <button type="submit" class="button w-full">
+            <i class="fas fa-check"></i> Verify
+          </button>
+        </form>
+        <form method="post" action="/admin/fleet/bolt/logout" class="mt-2">
+          <button type="submit" class="button__outline w-full">Cancel</button>
+        </form>
+      {% else %}
+        <p class="text-sm text-zinc-400 mb-3">
+          Connect a Bolt account so the public fleet tile API can serve Bolt road vehicles.
+          The phone is only used to authenticate with Bolt's API; the session is stored
+          server-side and never exposed to map clients.
+        </p>
+        <form method="post" action="/admin/fleet/bolt/start" class="space-y-3">
+          <label class="block text-sm">
+            Phone (international, +E.164)
+            <input type="tel" name="phone" required class="input mt-1"
+                   placeholder="+255712345678">
+          </label>
+          <fieldset class="text-sm">
+            <legend class="mb-1">Send code via</legend>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex items-center gap-2 rounded bg-zinc-800 p-2 cursor-pointer">
+                <input type="radio" name="channel" value="sms" checked>
+                <span><i class="fas fa-sms"></i> SMS</span>
+              </label>
+              <label class="flex items-center gap-2 rounded bg-zinc-800 p-2 cursor-pointer">
+                <input type="radio" name="channel" value="whatsapp">
+                <span><i class="fab fa-whatsapp"></i> WhatsApp</span>
+              </label>
+              <label class="flex items-center gap-2 rounded bg-zinc-800 p-2 cursor-pointer">
+                <input type="radio" name="channel" value="phone">
+                <span><i class="fas fa-phone"></i> Call</span>
+              </label>
+            </div>
+          </fieldset>
+          <button type="submit" class="button w-full">
+            <i class="fas fa-paper-plane"></i> Send code
+          </button>
+        </form>
+      {% endif %}
+    </div>
+
+    <div class="box">
+      <h2 class="subtitle mb-3"><i class="fas fa-cube mr-2"></i>Endpoints</h2>
+      <ul class="text-sm space-y-2">
+        <li><code>/services/fleet/tiles/{z}/{x}/{y}.pbf</code> — live MVT</li>
+        <li><code>/services/fleet/live.geojson?lat=&amp;lng=&amp;zoom=</code></li>
+        <li><code>/services/fleet/style.json</code></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script>
+(function () {
+  const map = new maplibregl.Map({
+    container: 'fleet-map',
+    style: '/services/fleet/style.json',
+    center: [39.2880, -6.8160],
+    zoom: 7.5,
+    pitch: 55,
+    bearing: -18
+  });
+
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+
+  // Periodically force the vector tiles to refresh so live positions advance.
+  setInterval(function () {
+    const source = map.getSource('fleet');
+    if (source && typeof source.reload === 'function') source.reload();
+  }, 15000);
+})();
+</script>
+{% endblock %}

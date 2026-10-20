@@ -1,0 +1,24 @@
+[package]
+name = "fleet-lib"
+version = "0.1.0"
+edition = "2021"
+description = "Unified fleet library wrapping Bolt (vehicle), Marine, and Flight tracking"
+
+[dependencies]
+bolt = { workspace = true }
+marinetraffic = { workspace = true }
+flightradar24-rust = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { version = "1", features = ["sync"], default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+thiserror = "2"
+tracing = { version = "0.1", default-features = false }
+chrono = { version = "0.4", features = ["serde"], default-features = false }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+tokio = { version = "1", features = ["sync"], default-features = false }
+reqwest = { version = "0.12", default-features = false }
+bolt = { workspace = true }
+marinetraffic = { workspace = true }
+flightradar24-rust = { workspace = true }

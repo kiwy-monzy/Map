@@ -1,0 +1,81 @@
+{% extends "admin/layout_admin.html" %} {% block admin_content %}
+<h1 class="title text-center mb-4">{{ base.translate["list-of-styles"] }}</h1>
+
+<div class="flex justify-between items-center">
+  <div class="flex space-x-3">
+    <input
+      id="filter"
+      type="text"
+      class="input"
+      placeholder="{{ base.translate["filter"] }}..."
+      hx-get="/styletable"
+      hx-trigger="input changed delay:500ms, keyup[key=='Enter']"
+      hx-target="#table-style"
+      hx-vals='js:{"filter": document.getElementById("filter").value}'
+    />
+    <button
+      class="button"
+      hx-get="/styletable"
+      hx-target="#table-style"
+      hx-vals='js:{"filter": document.getElementById("filter").value}'
+    >
+      <span class="icon__small">
+        <i class="fas fa-search"></i>
+      </span>
+    </button>
+    <button
+      id="clear-filter"
+      class="button"
+      hx-get="/styletable"
+      hx-target="#table-style"
+      hx-on:click="document.getElementById('filter').value=''"
+    >
+      <span class="icon__small">
+        <i class="fas fa-backspace"></i>
+      </span>
+    </button>
+  </div>
+
+  <div class="text-right">
+    {% if current_user.is_admin() %}
+    <a href="/admin/styles/new" class="button space-x-2">
+      <span class="icon__small">
+        <i class="fas fa-palette"></i>
+      </span>
+      <span>{{ base.translate["add-style"] }}</span>
+    </a>
+    {% endif %}
+  </div>
+</div>
+
+<div
+  id="table-style"
+  hx-get="/styletable"
+  hx-swap="innerHTML"
+  hx-trigger="load"
+  class="mt-4"
+></div>
+
+{% endblock %} {% block scripts %}
+<script>
+  document.addEventListener("htmx:afterOnLoad", initializePage);
+
+  const filter = document.getElementById("filter");
+  filter.addEventListener("input", () => {
+    sessionStorage.setItem("filterStyles", filter.value);
+  });
+
+  const buttonClearFilter = document.getElementById("clear-filter");
+  buttonClearFilter.addEventListener("click", () => {
+    sessionStorage.removeItem("filterStyles");
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const savedFilter = sessionStorage.getItem("filterStyles");
+    if (savedFilter) {
+      filter.value = savedFilter;
+      filter.dispatchEvent(new Event("input"));
+    }
+  });
+</script>
+{% endblock %}

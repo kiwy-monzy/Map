@@ -1,0 +1,8 @@
+2026-10-08T12:22:03.459548Z  INFO grass_rendering: Logging is successfully initialized
+2026-10-08T12:22:03.461111Z ERROR grass_rendering: Error!
+2026-10-08T12:22:03.461872Z  WARN grass_rendering: Warn!
+2026-10-08T12:22:03.530655Z  INFO grass_rendering: Compiling shaders/triangle.slang
+2026-10-08T12:22:04.486409Z ERROR grass_rendering: Panic occured: panicked at G:\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\bevy_ecs-0.18.1\src\error\handler.rs:125:1:
+Encountered an error in system `<Enable the debug feature to see the name>`: Parameter `<Enable the debug feature to see the name>` failed validation: Resource does not exist
+If this is an expected state, wrap the parameter in `Option<T>` and handle `None` when it happens, or wrap the parameter in `If<T>` to skip the system when it happens.
+

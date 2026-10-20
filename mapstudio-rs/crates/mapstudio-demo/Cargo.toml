@@ -1,0 +1,18 @@
+[package]
+name = "mapstudio-demo"
+description = "Headless demo: pull buildings + roads of a place out of Mapbox tiles, place drawn roads/bridges/railways/parcels, render PNGs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "mapstudio-demo"
+path = "src/main.rs"
+
+[dependencies]
+mapkit = { path = "../mapkit" }
+clap = { version = "4", features = ["derive"] }
+glam = { workspace = true }
+anyhow = { workspace = true }
+image = { workspace = true }
+serde_json = { workspace = true }

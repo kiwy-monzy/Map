@@ -1,0 +1,27 @@
+# mapillary-rs configuration template.
+# Copy to config.yaml and fill in real values. config.yaml is git-ignored.
+# Any value may use ${ENV_VAR} to pull from the environment instead.
+
+# Default client token for tiles + public Graph reads.
+client_token: "MLY|${MAPILLARY_CLIENT_ID}|${MAPILLARY_CLIENT_SECRET}"
+
+# Named spare tokens (all validated against the tiles endpoint).
+tokens:
+  primary: "MLY|..."
+  api_key: "MLY|..."
+  spare: "MLY|..."
+  original: "MLY|..."
+
+# OAuth2 app settings (user-token flow, see example 03_oauth).
+oauth:
+  client_id: ""
+  client_secret: "" # dashboard "client secret" — NOT the token's third segment
+  redirect_uri: "http://localhost:8080/callback"
+  scopes: ["read"]
+
+defaults:
+  bbox: [24.70, 59.40, 24.85, 59.45] # west, south, east, north
+  zoom: 14
+  max_images: 5
+
+assets_dir: "assets"

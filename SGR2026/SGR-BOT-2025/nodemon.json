@@ -1,0 +1,15 @@
+{
+  "ignore": [
+    "states/*.json",
+    "states/*",
+    "*.db",
+    "node_modules/*",
+    ".git",
+    "*.sqlite"
+  ],
+  "watch": [
+    "*.js",
+    "*.json"
+  ],
+  "ext": "js,json"
+} 

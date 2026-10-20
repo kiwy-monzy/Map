@@ -1,0 +1,332 @@
+# openstreetmap-carto palette — base colors extracted from style/*.mss
+# Derived colors (darken/lighten/saturate chains) are computed at load time in Rust.
+
+[base]
+land = "#f2efe9"
+water = "#aad3df"
+halo_radius = 1.0
+halo_fill_rgba = [255.0, 255.0, 255.0, 0.6]
+
+# ---------------------------------------------------------------------------
+# landcover.mss
+# ---------------------------------------------------------------------------
+[landcover]
+grass = "#cdebb0"
+scrub = "#c8d7ab"
+forest = "#add19e"
+park = "#c8facc"
+allotments = "#c9e1bf"
+orchard = "#aedfa3"
+residential = "#e0dfdf"
+retail = "#ffd6d1"
+commercial = "#f2dad9"
+industrial = "#ebdbe8"
+farmland = "#eef0d5"
+farmyard = "#f5dcba"
+cemetery = "#aacbaf"
+construction = "#c7c7b4"
+heath = "#d6d99f"
+sand = "#f5e9c6"
+beach = "#fff1ba"
+bare_ground = "#eee5dc"
+mud = "#e6dcd1"
+pitch = "#88e0be"
+golf = "#def6c0"
+campsite = "#def6c0"
+quarry = "#c5c3c3"
+military = "#ff5555"
+place_of_worship = "#d0d0d0"
+societal = "#ffffe5"
+power = "#d9cde0"
+built_up_z12 = "#dddddd"
+built_up_low = "#d0d0d0"
+parking = "#eeeeee"
+rest_area = "#efc8c8"
+transportation_area = "#e9e7e2"
+garages = "#dfddce"
+# line/outline companions (base only; darken derived at load)
+residential_line = "#b9b9b9"
+retail_line = "#d99c95"
+commercial_line = "#d1b2b0"
+industrial_line = "#c6b3c3"
+farmland_line = "#c7c9ae"
+farmyard_line = "#d1b48c"
+
+# ---------------------------------------------------------------------------
+# buildings.mss
+# ---------------------------------------------------------------------------
+[buildings]
+fill = "#d9d0c9"
+# line = darken(fill, 15%); major_fill = darken(fill, 10%); major_line = darken(major_fill, 15%)
+# computed at load
+
+# ---------------------------------------------------------------------------
+# water.mss
+# ---------------------------------------------------------------------------
+[water]
+color = "#aad3df"
+text = "#4d80b3"
+glacier = "#ddecec"
+glacier_line = "#99ccff"
+tunnel_fill = "#f3f7f7"
+
+# ---------------------------------------------------------------------------
+# road-colors-generated.mss (major highways)
+# ---------------------------------------------------------------------------
+[roads.motorway]
+fill = "#e892a2"
+casing = "#dc2a67"
+low_zoom_fill = "#e66e89"
+low_zoom_casing = "#c24e6b"
+shield = "#620728"
+
+[roads.trunk]
+fill = "#f9b29c"
+casing = "#c84e2f"
+low_zoom_fill = "#f6967a"
+low_zoom_casing = "#d1684a"
+shield = "#5f1c0c"
+
+[roads.primary]
+fill = "#fcd6a4"
+casing = "#a06b00"
+low_zoom_fill = "#f4c37d"
+low_zoom_casing = "#c78d2b"
+shield = "#503000"
+
+[roads.secondary]
+fill = "#f7fabf"
+casing = "#707d05"
+low_zoom_fill = "#e7ed9d"
+low_zoom_casing = "#a4b329"
+shield = "#364000"
+
+# ---------------------------------------------------------------------------
+# roads.mss — minor / path / rail / aeroway fills & casings
+# ---------------------------------------------------------------------------
+[roads.minor]
+tertiary_fill = "#ffffff"
+tertiary_casing = "#8f8f8f"
+residential_fill = "#ffffff"
+residential_casing = "#bbbbbb"
+living_street_fill = "#ededed"
+pedestrian_fill = "#dddde8"
+pedestrian_casing = "#999999"
+track_fill = "#996600"
+footway_fill = "#fa8072"
+cycleway_fill = "#0000ff"
+steps_fill = "#fa8072"
+road_fill = "#dddddd"
+default_casing = "#ffffff"
+bridge_casing = "#000000"
+tunnel_casing = "#808080"
+aeroway_fill = "#bbccbb"
+platform_fill = "#bbbbbb"
+
+# ---------------------------------------------------------------------------
+# roads.mss — width tables (fill widths, px at each zoom)
+# ---------------------------------------------------------------------------
+[roads.widths.motorway]
+6 = 0.4
+7 = 0.8
+8 = 1.0
+9 = 1.4
+10 = 1.9
+11 = 2.0
+12 = 3.5
+13 = 6.0
+14 = 6.0
+15 = 10.0
+16 = 10.0
+17 = 18.0
+18 = 21.0
+19 = 27.0
+20 = 33.0
+
+[roads.widths.trunk]
+6 = 0.4
+7 = 0.6
+8 = 1.0
+9 = 1.4
+10 = 1.9
+11 = 1.9
+12 = 3.5
+13 = 6.0
+14 = 6.0
+15 = 10.0
+16 = 10.0
+17 = 18.0
+18 = 21.0
+19 = 27.0
+
+[roads.widths.primary]
+8 = 1.0
+9 = 1.4
+10 = 1.8
+11 = 1.8
+12 = 3.5
+13 = 5.0
+14 = 5.0
+15 = 10.0
+16 = 10.0
+17 = 18.0
+18 = 21.0
+19 = 27.0
+
+[roads.widths.secondary]
+9 = 1.0
+10 = 1.1
+11 = 1.1
+12 = 3.5
+13 = 5.0
+14 = 5.0
+15 = 9.0
+16 = 10.0
+17 = 18.0
+18 = 21.0
+19 = 27.0
+
+[roads.widths.tertiary]
+10 = 0.7
+11 = 0.7
+12 = 2.5
+13 = 4.0
+14 = 5.0
+15 = 9.0
+16 = 10.0
+17 = 18.0
+18 = 21.0
+19 = 27.0
+
+[roads.widths.residential]
+12 = 0.5
+13 = 2.5
+14 = 3.0
+15 = 5.0
+16 = 6.0
+17 = 12.0
+18 = 13.0
+19 = 17.0
+
+[roads.widths.service]
+14 = 2.0
+15 = 2.5
+16 = 3.5
+17 = 7.0
+18 = 8.5
+19 = 11.0
+20 = 12.0
+
+[roads.widths.pedestrian]
+13 = 2.0
+14 = 3.0
+15 = 5.0
+16 = 6.0
+17 = 12.0
+18 = 13.0
+19 = 17.0
+
+[roads.widths.track]
+13 = 0.5
+14 = 1.5
+15 = 2.5
+16 = 4.0
+17 = 6.0
+18 = 7.0
+19 = 9.0
+
+[roads.widths.path]
+13 = 0.3
+14 = 0.7
+15 = 1.0
+16 = 1.3
+17 = 1.3
+18 = 1.3
+19 = 1.6
+
+# ---------------------------------------------------------------------------
+# roads.mss — casing widths (px)
+# ---------------------------------------------------------------------------
+[roads.casing_widths.major]
+12 = 0.5
+13 = 1.0
+14 = 1.0
+15 = 1.0
+16 = 1.0
+17 = 1.0
+18 = 1.0
+19 = 1.0
+20 = 1.0
+
+[roads.casing_widths.secondary]
+12 = 0.3
+13 = 0.35
+14 = 0.35
+15 = 0.7
+16 = 0.7
+17 = 1.0
+18 = 1.0
+19 = 1.0
+
+[roads.casing_widths.default]
+12 = 0.3
+13 = 0.5
+14 = 0.55
+15 = 0.6
+16 = 0.6
+17 = 0.8
+18 = 0.8
+19 = 0.8
+20 = 0.8
+
+# ---------------------------------------------------------------------------
+# rail (simplified single-pair used by our renderer)
+# ---------------------------------------------------------------------------
+[rail]
+color = "#707070"
+low_zoom = "#787878"
+casing = "#555555"
+text = "#666666"
+
+# ---------------------------------------------------------------------------
+# admin.mss
+# ---------------------------------------------------------------------------
+[admin]
+boundaries = "#8d618b"
+narrow = "#845283"
+wide = "#a37da1"
+# white halo behind all boundary strokes (implicit)
+
+# ---------------------------------------------------------------------------
+# placenames.mss / text
+# ---------------------------------------------------------------------------
+[text]
+placenames = "#222222"
+placenames_light = "#777777"
+road_text = "#333333"
+rail_text = "#666666"
+water_text = "#4d80b3"
+halo_opacity = 0.6
+
+# label base sizes by place rank (px, before SS); rank keys match osm.rs place_rank
+[text.place_sizes]
+country_low = 11.0
+country_mid = 13.0
+country_high = 15.0
+city = 13.0
+town = 11.5
+suburb = 10.5
+village = 10.5
+neighbourhood = 9.5
+hamlet = 10.0
+locality = 9.5
+
+# road / waterway name label sizes (rank 4/7/10/12/13/14/15 in osm.rs)
+[text.road_name_sizes]
+motorway = 10.0
+trunk = 10.0
+primary = 9.5
+secondary = 9.0
+tertiary = 9.0
+minor = 8.5
+waterway = 9.0
