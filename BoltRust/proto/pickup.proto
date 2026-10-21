@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package pickup;
+
+service PickupService {
+  rpc GetVehiclesNearPickup (PickupLocationRequest) returns (ListRidersResponse);
+}
+
+message PickupLocationRequest {
+  double lat = 1;
+  double lng = 2;
+}
+
+message TaxiVehicle {
+  string id = 1;
+  double lat = 2;
+  double lng = 3;
+  double bearing = 4;
+  string icon_id = 5;
+  string created_at = 6;
+  string updated_at = 7;
+  int32 record_id = 8;
+}
+
+message ListRidersResponse {
+  repeated TaxiVehicle vehicles = 1;
+}

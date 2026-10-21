@@ -10,12 +10,13 @@ This workspace is a **Tanzania transport & mapping workshop**: live vehicle trac
 
 | Metric | Count |
 |---|---|
-| Top-level folders | **10** |
-| Buildable project manifests found (Cargo.toml / package.json) | **33** |
-| Real project units (mvt-rs root `package.json` is Tailwind tooling only → 32) | **32** |
-| **Unique systems** after removing vendored/duplicate copies | **26** |
+| Top-level folders | **12** |
+| Buildable project manifests found (Cargo.toml / package.json) | **35** |
+| Real project units (mvt-rs root `package.json` is Tailwind tooling only → 34) | **34** |
+| **Unique systems** after removing vendored/duplicate copies | **28** |
 | Vendored duplicate copies (kept for reference, risk of drift) | 6 (see §5) |
-| External map/data providers wired in code | **12** (7 basemap + 1 imagery + 4 transport — see §8) |
+| External map/data providers | **14** — 7 basemap + 1 imagery + 5 transport/road + NAPA address/postcode (see §8) |
+| Planned systems | 0 (`waze-rs` has since landed on disk — see §3.11) |
 | Empty folders | 1 (`SGR2026\sgr-coach-api`) |
 
 The two you asked about: **Bolt** = `BoltRust\` (app) + `fleet\bolt\` (client crate), **Mapillary** = `mapillary-rs\`.
@@ -49,7 +50,8 @@ The two you asked about: **Bolt** = `BoltRust\` (app) + `fleet\bolt\` (client cr
    ├── mapstudio-rs/    map drawing studio (roads/bridges/railways/parcels)
    ├── osm-carto-preview/  OSM carto style renderer over Tanzania
    ├── grass-rendering/    GPU grass experiment (wgpu)
-   └── mapillary-rs/    Mapillary API v4 client (street imagery)
+   ├── mapillary-rs/    Mapillary API v4 client (street imagery)
+   └── waze-rs/         (planned) Waze roads per tile + Waze styling (§3.11)
 ```
 
 - **mvt-rs** embeds copies of `fleet/*` crates and `mapbox-3d-builder` inside its own workspace, and adds Tanzania-specific layers (`tz-extract`, railways geojson, fleet/wallet admin pages).
@@ -299,6 +301,125 @@ SGR2026\
 └── sgr-coach-api\              ⚠ EMPTY — no files at all
 ```
 
+### 3.11 `waze-rs\` — PLANNED: Waze roads per tile + Waze road styling
+
+Status: **designed 2026-10-20, no code on disk yet.** Rust crate (ureq + serde, same pattern as `mapillary-rs`), to live at workspace root. Fetches Waze road features **per XYZ tile** and styles them the Waze way.
+
+**Endpoint (verified live 2026-10-20 — HTTP 200, ~502 KB, anonymous, read-only):**
+```
+GET https://www.waze.com/row-Descartes/app/Features
+    ?bbox={w},{s},{e},{n}          ← Web-Mercator tile bounds (same math as mapkit/mapstudio mercator.rs)
+    &roadTypes=1,2,3,4,5,6,7,8,9,10,15,16,17,18,19,20,22
+    &zoomLevel={z}                  ← tile z, WME caps display at ~17 → clamp
+    &language=en&v=2&apiV2=true&mapComments=true
+    &venueLevel=4&venueFilter=1,1,1,0&sandbox=true&requestUUID={uuid}
+```
+No API key, no cookies needed for small reads (verified with and without cookies). **Writes need a logged-in WME session → out of scope** (Waze ToS; keep it read-only and politely paced).
+
+**Planned layout:**
+```
+waze-rs\
+├── Cargo.toml        crate "waze-rs" — ureq + serde
+├── config.yaml       pacing/rate-limit, roadTypes filter, cache dir
+└── src\
+    ├── lib.rs, client.rs      Features fetch per tile
+    ├── model.rs               Segment/Node/Venue/Street/City (serde)
+    ├── geo.rs                 tile ↔ bbox Web-Mercator (reuse osm-carto-preview math)
+    ├── style.rs               ROAD_TYPE → color/width/dash (below) + OSM highway mapping
+    ├── cache.rs               per-tile disk cache (tilecache/ compatible)
+    └── bin\server.rs          optional: serve tiles as GeoJSON/MVT into mvt-rs
+```
+
+**Response shape (verified):** top-level `users, segments, nodes, connections, streets, cities, states, countries, venues, junctions, bigJunctions, permanentHazards, userAreas, restrictedEditingAreas, mapComments, signTypes`; features under `<group>.objects`. Sample 1.4 km box @ z17: 430 segments, 308 nodes, 6 venues. Segment carries: `id, roadType, geometry (lon/lat pairs), primaryStreetID, streetIDs, fwd/revMaxSpeed, length, lockRank, restrictions, lanesInfo, tolls, createdBy/updatedBy…`
+
+**Official roadType enum — extracted from Waze's own WME bundle (v2.374), cross-checked vs community scripts; matches the API's `roadTypes` filter exactly:**
+
+| # | SDK name | Road | # | SDK name | Road |
+|---|---|---|---|---|---|
+| 1 | STREET | Street | 8 | OFF_ROAD | Off-road trail |
+| 2 | PRIMARY_STREET | Primary Street | 9 | WALKWAY | Walkway |
+| 3 | FREEWAY | Freeway | 10 | PEDESTRIAN_BOARDWALK | Pedestrian boardwalk |
+| 4 | RAMP | Ramp | 15 | FERRY | Ferry |
+| 5 | WALKING_TRAIL | Walking trail | 16 | STAIRWAY | Stairway |
+| 6 | MAJOR_HIGHWAY | Major Highway | 17 | PRIVATE_ROAD | Private road |
+| 7 | MINOR_HIGHWAY | Minor Highway | 18 | RAILROAD | Railroad |
+| | | | 19 | RUNWAY_TAXIWAY | Runway/taxiway |
+| | | | 20 | PARKING_LOT_ROAD | Parking lot road |
+| | | | 22 | ALLEY | Alley |
+
+(11–14 and 21 do not exist — the URL's list is every valid type.)
+
+**Waze road styling (documented palettes):**
+- In-app *Map Editors* display (per BGR): **purple** = interstates/freeways, **blue** = major highways, **green** = minor highways, **yellow** = primary streets & county highways, **greys** = standard streets, ramps, parking lots.
+- Browser *Live Map* (per Pocket-lint): blue major, green minor, yellow main streets, **white** private streets, **gray** ramps.
+- Default driving view = **traffic ladder** (not road class): dark yellow/orange = light–medium, red = slowed/stopped, dark red = bumper-to-bumper.
+- **Exact official hexes are not published** — colors live in Waze's WebGL renderer chunk (not statically extractable; bundle v2.374 checked). Baseline hex palette below is an **approximation to tune against screenshots**.
+
+**Baseline palette (approx — for `waze-rs/src/style.rs`):**
+
+| roadType | Hex | Width | Style |
+|---|---|---|---|
+| 3 Freeway | `#6C4EA1` (purple) | 8 px | casing darker |
+| 6 Major Highway | `#3F6FB5` (blue) | 7 px | |
+| 7 Minor Highway | `#3D9B6B` (green) | 6 px | |
+| 2 Primary Street | `#E8B733` (yellow) | 5 px | |
+| 1 Street | `#D9D5CF` (light grey) | 3 px | |
+| 4 Ramp | `#9A968F` (grey) | 3 px | |
+| 17 Private Road | `#EFEDE9` (white) | 2 px | |
+| 20 Parking Lot Road | `#B5B1AA` | 2 px | |
+| 22 Alley | `#C9C4BD` | 2 px | |
+| 8 Off-road | `#B49B78` | 2 px | dashed |
+| 5/9/10/16 Walking/Walkway/Boardwalk/Stairway | `#8FA98F` | 2 px | dashed |
+| 15 Ferry | `#5B9BD5` | 3 px | dashed |
+| 18 Railroad | `#6E6E6E` | 2 px | dashed |
+| 19 Runway/Taxiway | `#5E5E5E` | 6 px | |
+
+Traffic ladder (approx): free `#34B34B` → dark yellow `#F2C037` → orange `#F2984A` → red `#E4443C` → dark red `#7E1E1E`.
+
+**OSM highway → Waze roadType mapping** (to style OSM data the Waze way): motorway→3 · trunk→6 · primary→7 · secondary/tertiary→2 · residential/unclassified/living_street→1 · service(parking)→20 · service(private)/track→17 · footway/steps/pedestrian→5/9/16 · railway→18 · ferry→15.
+
+---
+
+### 3.12 `napa-rs\` — Tanzania NAPA address/postcode client + full-country dumper
+
+Status: **on disk, live-verified 2026-10-20.** Rust crate (ureq + serde + ratatui), at workspace root. Client for **NaPA** (National Address Postcode Authority, `napa.mawasiliano.go.tz`) — the official Tanzanian postcode and address-code authority.
+
+**Level chain (numeric `level.id`):** `Country(1) → Zone(2) → Region(3) → District(4) → Council(5) → Ward(6) → Street/Mtaa(7) → Road/Barabara(8) → Address/Anwani(9)`
+
+- the **5-digit POSTCODE** lives on the **Ward** (level 6) — e.g. `12102`
+- the **ADDRESS CODE** lives on the **Address** (level 9) — e.g. `12102-01-030-0001`
+
+**Endpoints (verified live 2026-10-20 — HTTP 200 with only the public `X-NAPA-API-KEY` header, no login):**
+```
+GET  https://napa.mawasiliano.go.tz/frontend_api/api/pub/regions
+GET  …/api/pub/districts/{region_id}
+GET  …/api/pub/skip_councils/{district_id}      ← wards (Kata) + postcode
+GET  …/api/pub/wards/{ward_id}                  ← mtaa
+POST …/api/pub/drill_locations {"location_id":…,"skip":n}   ← roads (Barabara)
+GET  …/api/pub/skip_addresses/{road_id}         ← houses (Anwani) + address code
+```
+Session-gated editor API (only for writes): `GET …/api/location_roads/{street_id}`, `POST …/api/address_by_road {"road_id":…}`.
+
+**Key finding:** the whole tree **including the address code** is public — the earlier assumption that the road/anwani levels needed a logged-in session was wrong; `drill_locations` (public) serves roads and `skip_addresses` (public) serves the address codes.
+
+**Layout:**
+```
+napa-rs\
+├── Cargo.toml          crate "napa-rs" — ureq + serde + ratatui
+├── README.md
+├── src\
+│   ├── lib.rs, client.rs      public API client (retry + rate limit)
+│   ├── model.rs               NapaItem / Road / Address / level enum
+│   ├── error.rs
+│   └── bin\ napa_tui.rs        ratatui picker: Region→…→Address, shows POSTCODE + ADDRESS CODE
+│       napa_dump.rs           full-country crawler → JSONL/CSV
+├── examples\ postcode.rs      end-to-end smoke walk
+│            validate.rs       dump integrity + NAPA-gap report
+└── tests\ live.rs             live API tests (ignored by default)
+```
+
+**Full Tanzania crawl (2026-10-20):** 31 regions · 156 districts · 4,081 wards · 18,628 mtaa · 441,522 roads · ~13 M addresses. Dump verified: referential integrity clean; 2 wards (`MARANGW`, `DOMINIKI`) 500 on NAPA's own endpoint because their parent council has a null postcode (both genuinely empty).
+
 ---
 
 ## 4. Full project registry (every manifest)
@@ -338,9 +459,11 @@ SGR2026\
 | 31 | `osm-carto-preview\Cargo.toml` | Rust bin | `osm-carto-preview` | OSM carto preview renderer |
 | 32 | `SGR2026\SGR-BOT-2025\package.json` | Node | `hello_world` | WhatsApp+Lex Lambda chatbot |
 | 33 | `SGR2026\SGR-seat-layout-2025\package.json` | Node | `seat-layout` | Train seat layout generator |
+| 34 | `napa-rs\Cargo.toml` | Rust lib+2bins | `napa-rs` | Tanzania NAPA postcode/address-code client + TUI + full-country dumper (§3.12) |
+| 35 | `waze-rs\Cargo.toml` | Rust lib | `waze-rs` | Waze per-tile road features client (§3.11) |
 
 Manifest-less code systems (Python, tracked via `requirements.txt` / files):
-`SGR2026\SGR` (FastAPI middleware), `SGR2026\sgr-ticketing-middleware-2025` (FastAPI+Qt+WhatsApp), plus vendored upstream `osm-carto-preview\openstreetmap-carto` (style repo).
+`SGR2026\SGR` (FastAPI middleware), `SGR2026\sgr-ticketing-middleware-2025` (FastAPI+Qt+WhatsApp), plus vendored upstream `osm-carto-preview\openstreetmap-carto` (style repo). **Planned (not on disk):** `waze-rs\` — Waze per-tile road fetcher + style module (§3.11).
 
 ---
 
@@ -389,6 +512,8 @@ Manifest-less code systems (Python, tracked via `requirements.txt` / files):
 | **Map drawing / editing** | `mapstudio-rs\` (studio + kit + demo) |
 | **OSM carto styling** | `osm-carto-preview\` (+ vendored `openstreetmap-carto`) |
 | **Apple Wallet passes** | `mvt-rs\crates\applewallet` |
+| **Waze roads per tile / Waze styling** | `waze-rs\` (endpoint + roadType enum in §3.11) |
+| **Tanzania postcodes / address codes** | `napa-rs\` (NAPA client + TUI + full-country dump — §3.12) |
 | **Tanzania data extraction** | `mvt-rs\crates\tz-extract` · `mvt-rs\tz-railways.geojson` · `mvt-rs\data\` |
 | **GPU experiments** | `grass-rendering\` |
 
@@ -396,7 +521,7 @@ Manifest-less code systems (Python, tracked via `requirements.txt` / files):
 
 ## 8. Map & data provider registry (verified endpoints)
 
-Counted by grepping actual endpoints/hosts in code and configs — 2026-10-20. **12 providers wired in code** (+1 docs-only). No Google Maps, HERE, TomTom, Thunderforest or Stadia/Stamen anywhere in the workspace.
+Counted by grepping actual endpoints/hosts in code and configs — 2026-10-20. **14 providers**: 13 wired in code + **NAPA** (verified live 2026-10-20; consumer `napa-rs`, §3.12). No Google Maps, HERE, TomTom, Thunderforest or Stadia/Stamen anywhere in the workspace.
 
 ### 8.1 Basemap / tile providers — 7
 
@@ -416,7 +541,7 @@ Counted by grepping actual endpoints/hosts in code and configs — 2026-10-20. *
 |---|---|---|---|
 | 8 | **Mapillary** | Mapillary API v4 (Graph + tiles, client token `MLY\|…`) | `mapillary-rs\` (dedicated client crate, `config.yaml`) |
 
-### 8.3 Live transport data providers — 4
+### 8.3 Live transport & road data providers — 5
 
 | # | Provider | Endpoint | Used in |
 |---|---|---|---|
@@ -424,8 +549,15 @@ Counted by grepping actual endpoints/hosts in code and configs — 2026-10-20. *
 | 10 | **MarineTraffic** | `get_info_window_json` (proto: `info_window.proto`, `tile_mob.proto`) | `fleet\marinetraffic`, `mvt-rs\crates\fleet\marinetraffic`, mvt-rs `marine.lua` |
 | 11 | **FlightRadar24** | FR24 protobuf feed (12 `.proto` services) | `fleet\flightradar24-rust`, `mvt-rs\crates\fleet\flightradar24-rust` |
 | 12 | **TRC / Tanzania Railway** | `sgrticket-api.trc.co.tz/TICIDIS/api/v1` (e.g. `Public/SearchTrip`) | `fleet\sgrtz-rs\src\client.rs`, `mvt-rs\crates\fleet\sgr\src\api.rs`, `SGR2026\*\sgrapi` |
+| 13 | **Waze (WME internal API)** | `www.waze.com/row-Descartes/app/Features?bbox=…&roadTypes=1-10,15-20,22` — read-only, anonymous (verified HTTP 200, no token) | `waze-rs` (§3.11) |
 
-### 8.4 Notes
+### 8.4 Government / address-authority providers — 1
+
+| # | Provider | Endpoint | Used in |
+|---|---|---|---|
+| 14 | **NAPA** (National Address Postcode Authority, Tanzania) | `napa.mawasiliano.go.tz/frontend_api/api/pub/*` — regions, districts, `skip_councils` (wards+postcode), `wards` (mtaa), `drill_locations` (roads), `skip_addresses` (address codes); public `X-NAPA-API-KEY` header, no login | `napa-rs\` (dedicated client crate, §3.12) |
+
+### 8.5 Notes
 
 - **MapTiler** — referenced only in `mvt-rs\TUTORIAL.md` as a config example; **not wired** in any code (docs-only → not counted).
 - mvt-rs `raster_providers` is user-configurable (`custom_raster_providers` migration + `src\services\custom_raster.rs`), so new raster providers can be added at runtime without code changes.
