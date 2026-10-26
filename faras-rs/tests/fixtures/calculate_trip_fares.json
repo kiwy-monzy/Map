@@ -1,0 +1,450 @@
+{
+  "success": true,
+  "payment_option_id": null,
+  "is_wallet_payment_allowed": false,
+  "refresh_milliseconds": 0,
+  "payment_option": "Cash",
+  "require_corporate_reason": false,
+  "show_tip_before_request": false,
+  "tip_values": [],
+  "is_corporate_user": 0,
+  "zone_id": null,
+  "prices": [
+    {
+      "is_corporate": 0,
+      "typename": "Boda",
+      "type_image_url": "service_type_images/62a85ae7b5f9787e8b55c974do2X.png",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png",
+      "_id": "63073235886597d735b70402",
+      "tax_fee": 2,
+      "base_price": 0,
+      "price_per_unit_distance": 400,
+      "price_for_total_time": 70,
+      "price_for_waiting_time": 65,
+      "min_fare": 1500,
+      "max_space": 1,
+      "luggagePrice": 0,
+      "total": 1500,
+      "old_fare": 1500,
+      "toll_amount": 0,
+      "city_currency": "Tsh",
+      "unit": 1,
+      "estimated_time": "4",
+      "estimated_distance": "1.64",
+      "zone_value": 0,
+      "is_min_fare_used": 1,
+      "zone_multiplier_value": 0,
+      "prime_multiplier": 0,
+      "hash_data": "00000000000000000000000000000000:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "discounted_amount": 0,
+      "availability": false,
+      "is_hourly_rental": 0,
+      "hourly_price": null,
+      "minimum_hours": null,
+      "maximum_hours": null,
+      "grace_period": 0,
+      "grace_duration_min": null,
+      "grace_fee_per_min": null,
+      "extra_minimum_hours": null,
+      "extra_maximum_hours": null,
+      "notice_time": null
+    },
+    {
+      "is_corporate": 0,
+      "typename": "Faras",
+      "type_image_url": "service_type_images/62a061fa6c7cae1de8fb4f99nRcJ.png",
+      "map_pin_image_url": "service_type_map_pin_images/62a061fa6c7cae1de8fb4f99VvDNj.png",
+      "_id": "636d301312f53aae7cce9871",
+      "tax_fee": 2,
+      "base_price": 1100,
+      "price_per_unit_distance": 1100,
+      "price_for_total_time": 100,
+      "price_for_waiting_time": 120,
+      "min_fare": 4000,
+      "max_space": 4,
+      "luggagePrice": 0,
+      "total": 4000,
+      "old_fare": 4000,
+      "toll_amount": 0,
+      "city_currency": "Tsh",
+      "unit": 1,
+      "estimated_time": "4",
+      "estimated_distance": "1.64",
+      "zone_value": 0,
+      "is_min_fare_used": 1,
+      "zone_multiplier_value": 0,
+      "prime_multiplier": 0,
+      "hash_data": "00000000000000000000000000000000:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "discounted_amount": 0,
+      "availability": false,
+      "is_hourly_rental": 0,
+      "hourly_price": null,
+      "minimum_hours": null,
+      "maximum_hours": null,
+      "grace_period": 0,
+      "grace_duration_min": null,
+      "grace_fee_per_min": null,
+      "extra_minimum_hours": null,
+      "extra_maximum_hours": null,
+      "notice_time": null
+    },
+    {
+      "is_corporate": 0,
+      "typename": "Faras XL",
+      "type_image_url": "service_type_images/62a062d060990d1de20c3f629VkI.png",
+      "map_pin_image_url": "service_type_map_pin_images/62a062d060990d1de20c3f628eKmk.png",
+      "_id": "6630f7170091f99abdb45d25",
+      "tax_fee": 2,
+      "base_price": 1000,
+      "price_per_unit_distance": 1300,
+      "price_for_total_time": 100,
+      "price_for_waiting_time": 50,
+      "min_fare": 6000,
+      "max_space": 6,
+      "luggagePrice": 0,
+      "total": 6000,
+      "old_fare": 6000,
+      "toll_amount": 0,
+      "city_currency": "Tsh",
+      "unit": 1,
+      "estimated_time": "4",
+      "estimated_distance": "1.64",
+      "zone_value": 0,
+      "is_min_fare_used": 1,
+      "zone_multiplier_value": 0,
+      "prime_multiplier": 0,
+      "hash_data": "00000000000000000000000000000000:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "discounted_amount": 0,
+      "availability": false,
+      "is_hourly_rental": 0,
+      "hourly_price": null,
+      "minimum_hours": null,
+      "maximum_hours": null,
+      "grace_period": 0,
+      "grace_duration_min": null,
+      "grace_fee_per_min": null,
+      "extra_minimum_hours": null,
+      "extra_maximum_hours": null,
+      "notice_time": null
+    },
+    {
+      "is_corporate": 0,
+      "typename": "Bajaj",
+      "type_image_url": "service_type_images/63073168886597d735b703f7KDwN.png",
+      "map_pin_image_url": "service_type_map_pin_images/63073168886597d735b703f7o6aLi.png",
+      "_id": "630731d2fb7ee3d72fdf5518",
+      "tax_fee": 2,
+      "base_price": 500,
+      "price_per_unit_distance": 700,
+      "price_for_total_time": 80,
+      "price_for_waiting_time": 30,
+      "min_fare": 3000,
+      "max_space": 3,
+      "luggagePrice": 0,
+      "total": 3000,
+      "old_fare": 3000,
+      "toll_amount": 0,
+      "city_currency": "Tsh",
+      "unit": 1,
+      "estimated_time": "4",
+      "estimated_distance": "1.64",
+      "zone_value": 0,
+      "is_min_fare_used": 1,
+      "zone_multiplier_value": 0,
+      "prime_multiplier": 0,
+      "hash_data": "00000000000000000000000000000000:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "discounted_amount": 0,
+      "availability": false,
+      "is_hourly_rental": 0,
+      "hourly_price": null,
+      "minimum_hours": null,
+      "maximum_hours": null,
+      "grace_period": 0,
+      "grace_duration_min": null,
+      "grace_fee_per_min": null,
+      "extra_minimum_hours": null,
+      "extra_maximum_hours": null,
+      "notice_time": null
+    }
+  ],
+  "estimation_result": {
+    "est_km": "1.64",
+    "est_time": "4",
+    "estimated_path": [
+      [
+        -6.778139,
+        39.22384
+      ],
+      [
+        -6.778145,
+        39.223822
+      ],
+      [
+        -6.7782,
+        39.223546
+      ],
+      [
+        -6.77822,
+        39.223462
+      ],
+      [
+        -6.778243,
+        39.223349
+      ],
+      [
+        -6.778265,
+        39.223095
+      ],
+      [
+        -6.778278,
+        39.222871
+      ],
+      [
+        -6.778284,
+        39.222533
+      ],
+      [
+        -6.778238,
+        39.222037
+      ],
+      [
+        -6.778363,
+        39.222023
+      ],
+      [
+        -6.778956,
+        39.221935
+      ],
+      [
+        -6.779411,
+        39.22184
+      ],
+      [
+        -6.78008,
+        39.221706
+      ],
+      [
+        -6.780161,
+        39.221694
+      ],
+      [
+        -6.780164,
+        39.221588
+      ],
+      [
+        -6.780146,
+        39.221071
+      ],
+      [
+        -6.780143,
+        39.22098
+      ],
+      [
+        -6.78013,
+        39.220901
+      ],
+      [
+        -6.780106,
+        39.220758
+      ],
+      [
+        -6.780093,
+        39.220702
+      ],
+      [
+        -6.780055,
+        39.220564
+      ],
+      [
+        -6.780031,
+        39.220492
+      ],
+      [
+        -6.779989,
+        39.220381
+      ],
+      [
+        -6.779986,
+        39.220372
+      ],
+      [
+        -6.779962,
+        39.220317
+      ],
+      [
+        -6.779934,
+        39.220261
+      ],
+      [
+        -6.779889,
+        39.220178
+      ],
+      [
+        -6.779848,
+        39.220111
+      ],
+      [
+        -6.779759,
+        39.219978
+      ],
+      [
+        -6.779317,
+        39.219375
+      ],
+      [
+        -6.779093,
+        39.219016
+      ],
+      [
+        -6.77871,
+        39.218489
+      ],
+      [
+        -6.7786,
+        39.218381
+      ],
+      [
+        -6.778582,
+        39.218319
+      ],
+      [
+        -6.778529,
+        39.218222
+      ],
+      [
+        -6.77845,
+        39.218123
+      ],
+      [
+        -6.77837,
+        39.218003
+      ],
+      [
+        -6.778355,
+        39.217985
+      ],
+      [
+        -6.778311,
+        39.217925
+      ],
+      [
+        -6.778177,
+        39.217728
+      ],
+      [
+        -6.778107,
+        39.217769
+      ],
+      [
+        -6.777912,
+        39.217926
+      ],
+      [
+        -6.777887,
+        39.217943
+      ],
+      [
+        -6.77787,
+        39.217956
+      ],
+      [
+        -6.776074,
+        39.219245
+      ],
+      [
+        -6.775802,
+        39.219445
+      ],
+      [
+        -6.775511,
+        39.219671
+      ],
+      [
+        -6.775241,
+        39.219884
+      ],
+      [
+        -6.7745,
+        39.220308
+      ],
+      [
+        -6.774448,
+        39.220292
+      ],
+      [
+        -6.774385,
+        39.220283
+      ],
+      [
+        -6.77423,
+        39.220079
+      ],
+      [
+        -6.774102,
+        39.219887
+      ],
+      [
+        -6.774065,
+        39.219859
+      ],
+      [
+        -6.773992,
+        39.219814
+      ],
+      [
+        -6.773747,
+        39.219475
+      ],
+      [
+        -6.77374,
+        39.21948
+      ],
+      [
+        -6.773587,
+        39.219599
+      ],
+      [
+        -6.773455,
+        39.219702
+      ],
+      [
+        -6.773318,
+        39.21981
+      ],
+      [
+        -6.773181,
+        39.219916
+      ],
+      [
+        -6.773089,
+        39.219988
+      ]
+    ],
+    "stop_count": 0,
+    "index": 0,
+    "from": "VALHALLA",
+    "returned_meters": 1642,
+    "returned_seconds": 234.237,
+    "has_extra_traffic": false,
+    "geo1": null,
+    "geo2": null
+  },
+  "minimum_trip_distance_allowed": 0,
+  "show_fares_breakdown": false,
+  "user_confirm_order": true,
+  "wallet": 0,
+  "luggage": {
+    "is_luggage_service_available": false,
+    "price_per_luggage": 0
+  },
+  "is_destination_favourite": false,
+  "favourite_location_id": null,
+  "service_ids": [
+    "63073235886597d735b70402",
+    "636d301312f53aae7cce9871",
+    "6630f7170091f99abdb45d25",
+    "630731d2fb7ee3d72fdf5518"
+  ],
+  "city_id": "62d3c16fd39b259429b67607",
+  "move_threshold": 150
+}

@@ -47,7 +47,7 @@ struct Args {
     /// GPU rasterization: auto (Vulkan first, then other backends, else CPU),
     /// vulkan (Vulkan only), or off (CPU only)
     #[arg(long, value_enum, default_value_t = GpuMode::Auto)]
-    gpu: render::GpuMode,
+    gpu: GpuMode,
 
     /// Bind address
     #[arg(long, default_value = "127.0.0.1:8080")]

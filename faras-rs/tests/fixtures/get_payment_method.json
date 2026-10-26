@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "active_promo_count": 0,
+  "current_payment_id": null,
+  "wallet_balance": 0,
+  "options": [
+    {
+      "name": "Cash",
+      "balance": 0,
+      "_id": null
+    }
+  ],
+  "wallet_on_off": false,
+  "currency": "Tsh"
+}

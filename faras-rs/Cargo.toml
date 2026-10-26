@@ -1,0 +1,24 @@
+[package]
+name = "faras-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Faras (faras.com) ride-hailing API client for Tanzania: login/OTP, service types, fare estimates, nearby drivers, trips, promotions"
+license = "MIT"
+
+[dependencies]
+ureq = { version = "2", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[[bin]]
+name = "faras"
+path = "src/bin/faras.rs"
+
+[[example]]
+name = "fares"
+path = "examples/fares.rs"
+
+[[example]]
+name = "offline"
+path = "examples/offline.rs"

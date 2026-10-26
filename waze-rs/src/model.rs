@@ -3,10 +3,11 @@
 //! The API returns ~16 top-level groups; we type the ones that matter
 //! (segments, streets, users, venues) and keep the rest as raw JSON.
 
-use serde::{Deserialize, Deserializer};
+use serde::ser::SerializeMap;
+use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct FeaturesResponse {
     #[serde(default)]
     pub segments: Option<Group<Segment>>,
@@ -34,7 +35,9 @@ pub struct Group<T> {
 
 impl<T> Default for Group<T> {
     fn default() -> Self {
-        Group { objects: Vec::new() }
+        Group {
+            objects: Vec::new(),
+        }
     }
 }
 
@@ -51,7 +54,10 @@ impl<'de, T: serde::de::DeserializeOwned> Deserialize<'de> for Group<T> {
                 Ok(Group { objects })
             }
             Value::Object(o) => {
-                let arr = o.get("objects").cloned().unwrap_or(Value::Array(Vec::new()));
+                let arr = o
+                    .get("objects")
+                    .cloned()
+                    .unwrap_or(Value::Array(Vec::new()));
                 let objects = serde_json::from_value::<Vec<T>>(arr).map_err(D::Error::custom)?;
                 Ok(Group { objects })
             }
@@ -60,13 +66,23 @@ impl<'de, T: serde::de::DeserializeOwned> Deserialize<'de> for Group<T> {
     }
 }
 
-#[derive(Debug, Clone, Deserialize)]
+/// Written back as `{"objects": […]}` — the shape the API uses for the
+/// groups, so a cached answer can be read back with the same deserializer.
+impl<T: Serialize> Serialize for Group<T> {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(Some(1))?;
+        map.serialize_entry("objects", &self.objects)?;
+        map.end()
+    }
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Segment {
     pub id: i64,
     #[serde(rename = "roadType")]
     pub road_type: Option<i64>,
     #[serde(default)]
-    pub geometry: Vec<Point>,
+    pub geometry: Geometry,
     #[serde(default)]
     pub length: Option<f64>,
     #[serde(rename = "primaryStreetID")]
@@ -83,27 +99,52 @@ pub struct Segment {
     pub lock_rank: Option<i64>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+/// A GeoJSON geometry — WME sends `{"type":"LineString","coordinates":[…]}`
+/// for the segment shape, **not** a bare array of points.
+#[derive(Debug, Clone, Default, Deserialize, Serialize)]
+pub struct Geometry {
+    /// `"LineString"` for road segments.
+    #[serde(rename = "type", default)]
+    pub kind: String,
+    /// The vertices, in GeoJSON order: `[lon, lat]`.
+    #[serde(default)]
+    pub coordinates: Vec<[f64; 2]>,
+}
+
+impl Geometry {
+    /// The vertices as `{lat, lon}` points.
+    pub fn points(&self) -> Vec<Point> {
+        self.coordinates
+            .iter()
+            .map(|c| Point {
+                lat: c[1],
+                lon: c[0],
+            })
+            .collect()
+    }
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Point {
     pub lat: f64,
     pub lon: f64,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Street {
     pub id: i64,
     #[serde(default)]
     pub name: Option<String>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct WazeUser {
     pub id: i64,
     #[serde(default)]
     pub name: Option<String>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Venue {
     /// Venue ids look like "25691844.257049515.1184210" — keep raw.
     pub id: Value,
@@ -113,7 +154,10 @@ pub struct Venue {
 
 impl FeaturesResponse {
     pub fn segments(&self) -> &[Segment] {
-        self.segments.as_ref().map(|g| g.objects.as_slice()).unwrap_or(&[])
+        self.segments
+            .as_ref()
+            .map(|g| g.objects.as_slice())
+            .unwrap_or(&[])
     }
 
     pub fn street_name(&self, id: i64) -> Option<&str> {

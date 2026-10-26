@@ -57,7 +57,12 @@ pub fn road_style(rt: u16) -> RoadStyle {
         22 => ("Alley", "#C9C4BD", 2.0, false),
         _ => ("Unknown", "#CCCCCC", 2.0, false),
     };
-    RoadStyle { name, color, width, dashed }
+    RoadStyle {
+        name,
+        color,
+        width,
+        dashed,
+    }
 }
 
 /// OSM `highway=*` (and friends) → Waze road type, for styling OSM data the

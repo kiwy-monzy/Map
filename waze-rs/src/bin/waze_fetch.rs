@@ -25,7 +25,11 @@ fn main() {
         match args[i].as_str() {
             "--margin" => {
                 i += 1;
-                margin = args.get(i).expect("--margin needs a value").parse().expect("margin must be f64");
+                margin = args
+                    .get(i)
+                    .expect("--margin needs a value")
+                    .parse()
+                    .expect("margin must be f64");
             }
             "--out" => {
                 i += 1;
@@ -44,11 +48,7 @@ fn main() {
     client.set_min_interval(Duration::from_secs(1));
     let cache = TileCache::new(".waze-cache");
 
-    let body = if !fresh {
-        cache.get(z, x, y)
-    } else {
-        None
-    };
+    let body = if !fresh { cache.get(z, x, y) } else { None };
 
     let raw = match body {
         Some(text) => {
@@ -71,7 +71,7 @@ fn main() {
     let segments = features.segments();
     let mut rows: Vec<(i64, u32, f64)> = Vec::new(); // (roadType, count, km)
     for s in segments {
-        let rt = s.road_type.unwrap_or(0) as i64;
+        let rt = s.road_type.unwrap_or(0);
         let km = s.length.unwrap_or(0.0) / 1000.0;
         if let Some(r) = rows.iter_mut().find(|r| r.0 == rt) {
             r.1 += 1;
@@ -80,19 +80,38 @@ fn main() {
             rows.push((rt, 1, km));
         }
     }
-    rows.sort_by(|a, b| b.1.cmp(&a.1));
+    rows.sort_by_key(|r| std::cmp::Reverse(r.1));
 
-    println!("tile {z}/{x}/{y}: {} segments, {} streets, {} venues, {} users",
+    println!(
+        "tile {z}/{x}/{y}: {} segments, {} streets, {} venues, {} users",
         segments.len(),
-        features.streets.as_ref().map(|g| g.objects.len()).unwrap_or(0),
-        features.venues.as_ref().map(|g| g.objects.len()).unwrap_or(0),
-        features.users.as_ref().map(|g| g.objects.len()).unwrap_or(0),
+        features
+            .streets
+            .as_ref()
+            .map(|g| g.objects.len())
+            .unwrap_or(0),
+        features
+            .venues
+            .as_ref()
+            .map(|g| g.objects.len())
+            .unwrap_or(0),
+        features
+            .users
+            .as_ref()
+            .map(|g| g.objects.len())
+            .unwrap_or(0),
     );
     println!();
-    println!("{:>4}  {:<20} {:<9} {:>5}  {:>8}", "type", "name", "color", "cnt", "km");
+    println!(
+        "{:>4}  {:<20} {:<9} {:>5}  {:>8}",
+        "type", "name", "color", "cnt", "km"
+    );
     for (rt, cnt, km) in &rows {
         let st = road_style(*rt as u16);
-        println!("{rt:>4}  {:<20} {:<9} {:>5}  {:>8.2}", st.name, st.color, cnt, km);
+        println!(
+            "{rt:>4}  {:<20} {:<9} {:>5}  {:>8.2}",
+            st.name, st.color, cnt, km
+        );
     }
 
     if !rows.is_empty() {

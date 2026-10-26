@@ -1,6 +1,6 @@
 # System Map — `G:\Github2026\Map`
 
-Generated: 2026-10-20 · Method: recursive scan of all manifests (Cargo.toml / package.json / requirements.txt), READMEs, git remotes and folder trees.
+Generated: 2026-10-20 · Updated: 2026-10-22 (added `faras-rs\`, §3.13) · Method: recursive scan of all manifests (Cargo.toml / package.json / requirements.txt), READMEs, git remotes and folder trees.
 
 This workspace is a **Tanzania transport & mapping workshop**: live vehicle tracking (Bolt taxis, ships, flights), the SGR railway ticketing stack, and a map-rendering toolchain (vector tiles, 3D buildings, carto styling, Mapillary imagery).
 
@@ -10,19 +10,19 @@ This workspace is a **Tanzania transport & mapping workshop**: live vehicle trac
 
 | Metric | Count |
 |---|---|
-| Top-level folders | **12** |
-| Buildable project manifests found (Cargo.toml / package.json) | **35** |
-| Real project units (mvt-rs root `package.json` is Tailwind tooling only → 34) | **34** |
-| **Unique systems** after removing vendored/duplicate copies | **28** |
+| Top-level folders | **13** |
+| Buildable project manifests found (Cargo.toml / package.json) | **36** |
+| Real project units (mvt-rs root `package.json` is Tailwind tooling only → 35) | **35** |
+| **Unique systems** after removing vendored/duplicate copies | **29** |
 | Vendored duplicate copies (kept for reference, risk of drift) | 6 (see §5) |
-| External map/data providers | **14** — 7 basemap + 1 imagery + 5 transport/road + NAPA address/postcode (see §8) |
+| External map/data providers | **15** — 7 basemap + 1 imagery + 6 transport/road + NAPA address/postcode (see §8) |
 | Planned systems | 0 (`waze-rs` has since landed on disk — see §3.11) |
 | Empty folders | 1 (`SGR2026\sgr-coach-api`) |
 
 The two you asked about: **Bolt** = `BoltRust\` (app) + `fleet\bolt\` (client crate), **Mapillary** = `mapillary-rs\`.
 
 ### Tech mix
-- **Rust**: 25 crates (tracking clients, tile servers, renderers)
+- **Rust**: 26 crates (tracking clients, tile servers, renderers)
 - **Node/TypeScript**: 4 apps (React tracker UI, WhatsApp bots, seat-layout module, MapLibre viewer)
 - **Python**: 2 apps (SGR ticketing middleware, FastAPI + Qt + WhatsApp)
 
@@ -50,8 +50,9 @@ The two you asked about: **Bolt** = `BoltRust\` (app) + `fleet\bolt\` (client cr
    ├── mapstudio-rs/    map drawing studio (roads/bridges/railways/parcels)
    ├── osm-carto-preview/  OSM carto style renderer over Tanzania
    ├── grass-rendering/    GPU grass experiment (wgpu)
-   ├── mapillary-rs/    Mapillary API v4 client (street imagery)
-   └── waze-rs/         (planned) Waze roads per tile + Waze styling (§3.11)
+    ├── mapillary-rs/    Mapillary API v4 client (street imagery)
+    ├── faras-rs/        Faras ride-hailing API client (fares, drivers, trips) (§3.13)
+    └── waze-rs/         (planned) Waze roads per tile + Waze styling (§3.11)
 ```
 
 - **mvt-rs** embeds copies of `fleet/*` crates and `mapbox-3d-builder` inside its own workspace, and adds Tanzania-specific layers (`tz-extract`, railways geojson, fleet/wallet admin pages).
@@ -422,6 +423,62 @@ napa-rs\
 
 ---
 
+### 3.13 `faras-rs\` — Faras ride-hailing API client (Tanzania)
+
+Status: **on disk, offline-verified 2026-10-22** (built from the QUANT EXPORT capture of `0faras.com`, 2026-10-16). Rust crate (ureq + serde + thiserror), at workspace root. Client for **Faras** (`faras.com`) — the East-African ride-hailing app (Boda / Bajaj / Faras / Faras XL).
+
+**Coverage: 5 countries / 14 cities** (per `faras.com`, verified 2026-10-22) — Kenya (Nairobi, Mombasa, Nakuru, Eldoret), Tanzania (Dar es Salaam, Arusha, Dodoma, Mwanza), Uganda (Kampala, Mbarara), Ethiopia (Addis Ababa), Sudan (Khartoum, Wad Madani, Port Sudan). The API is country-agnostic (`country` + `city` + `city_id` in the body); the capture is Dar es Salaam only (`city_id 62d3c16fd39b259429b67607`).
+
+**API shape:** JSON over `https://tma.faras.com`, images on `https://images.faras.com/ride/…` (CloudFront + S3). **No cookie and no `Authorization` header** — a session is a **token + user id** pair that travels in the JSON body of every authenticated call.
+
+**Endpoints (all 14 captured ones implemented):**
+```
+POST /userslogin                      ← token + user_id (the OTP goes into `number`)
+POST /verification                    ← send an OTP
+POST /check_user_otp
+POST /typelist_selectedcountrycity    ← city rules, enabled services, service types + price rules
+POST /calculate_trip_fares            ← one quote per service type + the VALHALLA route
+POST /get_nearby_providers            ← drivers around a point
+POST /get_payment_method              ← options + wallet balance
+POST /get_recent_locations
+POST /usergettripstatus               ← error_code "453" = no active trip
+POST /userhistory
+POST /getuserpromotions
+POST /getsettingdetailuser            ← server-side feature flags
+POST /get_delivery_types              ← public
+GET  /get_all_gif_ads                 ← public
+GET  images.faras.com/ride/…          ← service images, map pins, profile pictures
+```
+
+**Key finding — the fare formula is reproducible.** All four quotes of the capture (Sinza → Mlimani City, 1.64 km / 4 min) are reproduced to the shilling by
+`max(base + per_km·km + per_min·min, min_fare)` — Boda 1500, Faras 4000, Faras XL 6000, Bajaj 3000 TSh. `tax_fee: 2` is **not** part of `total`.
+
+**Layout:**
+```
+faras-rs\
+├── Cargo.toml          crate "faras-rs" — ureq + serde + thiserror
+├── README.md
+├── src\
+│   ├── lib.rs, client.rs      FarasClient — every endpoint, retry + rate limit (250 ms)
+│   ├── model.rs               typed request/response models (unknown fields kept in `extra`)
+│   ├── fare.rs                the local fare formula
+│   ├── session.rs             credentials from the env / ~/.faras-rs/session.json (0600)
+│   ├── error.rs
+│   └── bin\ faras.rs           CLI: login, services, fares, nearby, payment, history,
+│                               trip-status, promotions, settings, gifs, delivery-types, raw
+├── examples\ fares.rs          live quote walk
+│            offline.rs         pretty-print the captured answers (no network)
+└── tests\ parse.rs             14 offline tests over the captured answers
+         live.rs               live API tests (ignored by default)
+         fixtures\             captured answers, personal data replaced by placeholders
+```
+
+**Dar es Salaam price rules (captured 2026-10-16):** Boda 0 + 400/km + 70/min, min 1500 · Faras 1100 + 1100/km + 100/min, min 4000 · Faras XL 1000 + 1300/km + 100/min, min 6000 · Bajaj 500 + 700/km + 80/min, min 3000 (all TSh; waiting 30–120/min after 5 min). Toll: Nyerere Bridge 300 (Boda) / 600 (Bajaj) / 1500 (Faras, XL).
+
+**Live check 2026-10-22:** all 8 service/map-pin image paths + the 3 captured image URLs → **200 OK** (7–123 kB, served as `image/jpeg` despite the `.png` name) · `GET /get_all_gif_ads` → 200 · `POST /get_delivery_types` → 200 · **the captured session token is expired** (`error_code 451`, same answer as a garbage token) → the authenticated endpoints need a fresh login. Two bugs found and fixed by this check: `/get_all_gif_ads` is **GET-only** (the client used to POST → 500), and Faras' error text is in `error_description`, not `message`. `tests/wire.rs` now pins the method/path/body of every call.
+
+---
+
 ## 4. Full project registry (every manifest)
 
 | # | Path | Kind | Name | What it is |
@@ -461,6 +518,7 @@ napa-rs\
 | 33 | `SGR2026\SGR-seat-layout-2025\package.json` | Node | `seat-layout` | Train seat layout generator |
 | 34 | `napa-rs\Cargo.toml` | Rust lib+2bins | `napa-rs` | Tanzania NAPA postcode/address-code client + TUI + full-country dumper (§3.12) |
 | 35 | `waze-rs\Cargo.toml` | Rust lib | `waze-rs` | Waze per-tile road features client (§3.11) |
+| 36 | `faras-rs\Cargo.toml` | Rust lib+bin | `faras-rs` | Faras ride-hailing API client (Tanzania) — fares, drivers, trips (§3.13) |
 
 Manifest-less code systems (Python, tracked via `requirements.txt` / files):
 `SGR2026\SGR` (FastAPI middleware), `SGR2026\sgr-ticketing-middleware-2025` (FastAPI+Qt+WhatsApp), plus vendored upstream `osm-carto-preview\openstreetmap-carto` (style repo). **Planned (not on disk):** `waze-rs\` — Waze per-tile road fetcher + style module (§3.11).
@@ -495,6 +553,34 @@ Manifest-less code systems (Python, tracked via `requirements.txt` / files):
 7. `mvt-rs\crates\tauri-viewer` contains a `Cargo.toml.disabled` — viewer workspace membership handled via `src-tauri`.
 8. Secrets-adjacent files present: `.env` in `BoltRust`, `SGR-BOT-2025`, `sgr-ticketing-middleware-2025`; tokens in `mapillary-rs\config.yaml`. Keep out of any future push.
 
+**Live health sweep 2026-10-22 (read-only requests, no logins):**
+
+| provider | status |
+|---|---|
+| Faras images (8 paths + 3 captured URLs) | ✅ 200, real bytes |
+| Faras `GET /get_all_gif_ads`, `POST /get_delivery_types` | ✅ 200 |
+| Faras authenticated endpoints | ⚠️ captured token **expired** (`error_code 451`) — needs a fresh login |
+| NAPA `pub/regions` | ✅ 200, **31 regions** |
+| Waze Features | ✅ 200 with a **flat** `roadTypes` list; the `1-10,15-20,22` range syntax is now **406** |
+| Mapillary v4 | ❌ **all 4 tokens dead** (`Invalid OAuth 2.0 Access Token`, code 190) — the crate builds but cannot fetch |
+| MarineTraffic tile json | ⚠️ 403 Cloudflare challenge from a plain request (needs the browser-ish headers the client sets) |
+| FlightRadar24 `airport.json` | ⚠️ 403 Cloudflare challenge (the data feed needs credentials) |
+| Bolt `rides/order/getActive` | ✅ 200 (validates the body — the route is alive) |
+| OSM / CARTO / ESRI / OpenTopoMap / OpenSeaMap / AWS Terrarium tiles | ✅ 200 |
+| Mapbox vector tile (v4, token from `mapbox-3d-builder`) | ✅ 200 |
+| TRC SGR `Public/GetTripAssignedStations` | ✅ 200 with data |
+
+**Fixed during the sweep (2026-10-22):**
+
+* `waze-rs` did not compile (`FeaturesResponse` missing `Serialize` → the `waze-fetch` bin was dead); `waze-rs` typed `Segment.geometry` as an array although WME sends a GeoJSON **object**, so every tile that contained roads failed to parse; `waze-rs`'s `tile_bbox()` clamped the *southern edge* away, so z0 and the bottom tile row had a wrong bbox (2 unit tests were failing); `faras-rs` posted to the GET-only `/get_all_gif_ads`.
+* `mapillary-rs` inherited `image`/`ureq` from a workspace root (`mvt-rs`) that is **not in this snapshot** → the crate could not be built at all; pinned to explicit versions.
+* `fleet/bolt/bolt` is nested inside the `fleet/bolt` package manifest → cargo aborted with *"failed searching for potential workspace"*; added a `[workspace]` table. It also needed chrono's `clock` feature for `Utc::now()`.
+* `osm-carto-preview` was written against older vello/wgpu/clap than the committed `Cargo.lock` pins (wgpu 30, clap 4.6): ported `InstanceDescriptor::default()` → `new_without_display_handle()`, `get_mapped_range()` now returns a `Result`, the clap `GpuMode` type mismatch, and an `Arc`/`Vec` mismatch + a moved value in the renderer.
+
+**Build status after the sweep:** all 14 Rust crates in the snapshot compile (`cargo check --all-targets`).
+
+**Still open (need credentials, not code):** the four Mapillary tokens are revoked, the captured Faras session token is expired, and MarineTraffic / FlightRadar24 answer Cloudflare challenges to anonymous requests (their own clients set browser-ish headers / use the credentialed feed).
+
 ---
 
 ## 7. "Where is X?" quick index
@@ -514,6 +600,7 @@ Manifest-less code systems (Python, tracked via `requirements.txt` / files):
 | **Apple Wallet passes** | `mvt-rs\crates\applewallet` |
 | **Waze roads per tile / Waze styling** | `waze-rs\` (endpoint + roadType enum in §3.11) |
 | **Tanzania postcodes / address codes** | `napa-rs\` (NAPA client + TUI + full-country dump — §3.12) |
+| **Faras ride-hailing (Boda/Bajaj/car fares, drivers)** | `faras-rs\` (Faras API client + CLI + local fare model — §3.13) |
 | **Tanzania data extraction** | `mvt-rs\crates\tz-extract` · `mvt-rs\tz-railways.geojson` · `mvt-rs\data\` |
 | **GPU experiments** | `grass-rendering\` |
 
@@ -521,7 +608,7 @@ Manifest-less code systems (Python, tracked via `requirements.txt` / files):
 
 ## 8. Map & data provider registry (verified endpoints)
 
-Counted by grepping actual endpoints/hosts in code and configs — 2026-10-20. **14 providers**: 13 wired in code + **NAPA** (verified live 2026-10-20; consumer `napa-rs`, §3.12). No Google Maps, HERE, TomTom, Thunderforest or Stadia/Stamen anywhere in the workspace.
+Counted by grepping actual endpoints/hosts in code and configs — 2026-10-22. **15 providers**: 14 wired in code + **NAPA** (verified live 2026-10-20; consumer `napa-rs`, §3.12). No Google Maps **in this workspace's own code** — but the Faras app itself is Google-backed: `/getsettingdetailuser` hands out `ios_user_app_google_key` + `maps_use_from` / `autocomplete_map_from`, so Faras' address autocomplete is a Google call, not a Faras endpoint.
 
 ### 8.1 Basemap / tile providers — 7
 
@@ -541,7 +628,7 @@ Counted by grepping actual endpoints/hosts in code and configs — 2026-10-20. *
 |---|---|---|---|
 | 8 | **Mapillary** | Mapillary API v4 (Graph + tiles, client token `MLY\|…`) | `mapillary-rs\` (dedicated client crate, `config.yaml`) |
 
-### 8.3 Live transport & road data providers — 5
+### 8.3 Live transport & road data providers — 6
 
 | # | Provider | Endpoint | Used in |
 |---|---|---|---|
@@ -549,13 +636,14 @@ Counted by grepping actual endpoints/hosts in code and configs — 2026-10-20. *
 | 10 | **MarineTraffic** | `get_info_window_json` (proto: `info_window.proto`, `tile_mob.proto`) | `fleet\marinetraffic`, `mvt-rs\crates\fleet\marinetraffic`, mvt-rs `marine.lua` |
 | 11 | **FlightRadar24** | FR24 protobuf feed (12 `.proto` services) | `fleet\flightradar24-rust`, `mvt-rs\crates\fleet\flightradar24-rust` |
 | 12 | **TRC / Tanzania Railway** | `sgrticket-api.trc.co.tz/TICIDIS/api/v1` (e.g. `Public/SearchTrip`) | `fleet\sgrtz-rs\src\client.rs`, `mvt-rs\crates\fleet\sgr\src\api.rs`, `SGR2026\*\sgrapi` |
-| 13 | **Waze (WME internal API)** | `www.waze.com/row-Descartes/app/Features?bbox=…&roadTypes=1-10,15-20,22` — read-only, anonymous (verified HTTP 200, no token) | `waze-rs` (§3.11) |
+| 13 | **Waze (WME internal API)** | `www.waze.com/row-Descartes/app/Features?bbox=…&roadTypes=1,2,3,…` — read-only, anonymous (verified HTTP 200, no token). NB: the range syntax `roadTypes=1-10,15-20,22` is **rejected with 406** — the API wants a flat list | `waze-rs` (§3.11) |
+| 14 | **Faras** (Tanzania ride-hailing) | `tma.faras.com` — `userslogin`, `verification`, `check_user_otp`, `typelist_selectedcountrycity`, `calculate_trip_fares`, `get_nearby_providers`, `get_payment_method`, `get_recent_locations`, `usergettripstatus`, `userhistory`, `getuserpromotions`, `getsettingdetailuser`, `get_delivery_types`, `get_all_gif_ads`; session = token + user id in the JSON body; images on `images.faras.com/ride/…` | `faras-rs\` (dedicated client crate, §3.13) |
 
 ### 8.4 Government / address-authority providers — 1
 
 | # | Provider | Endpoint | Used in |
 |---|---|---|---|
-| 14 | **NAPA** (National Address Postcode Authority, Tanzania) | `napa.mawasiliano.go.tz/frontend_api/api/pub/*` — regions, districts, `skip_councils` (wards+postcode), `wards` (mtaa), `drill_locations` (roads), `skip_addresses` (address codes); public `X-NAPA-API-KEY` header, no login | `napa-rs\` (dedicated client crate, §3.12) |
+| 15 | **NAPA** (National Address Postcode Authority, Tanzania) | `napa.mawasiliano.go.tz/frontend_api/api/pub/*` — regions, districts, `skip_councils` (wards+postcode), `wards` (mtaa), `drill_locations` (roads), `skip_addresses` (address codes); public `X-NAPA-API-KEY` header, no login | `napa-rs\` (dedicated client crate, §3.12) |
 
 ### 8.5 Notes
 

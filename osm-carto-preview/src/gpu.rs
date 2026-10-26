@@ -115,7 +115,7 @@ impl GpuContext {
             .poll(wgpu::PollType::wait_indefinitely())
             .context("device poll")?;
 
-        let mapped = slice.get_mapped_range();
+        let mapped = slice.get_mapped_range().context("map buffer range")?;
         let pixels = mapped.to_vec();
         drop(mapped);
         buffer.unmap();
@@ -190,7 +190,7 @@ pub fn detect(mode: GpuMode) -> Option<GpuContext> {
 
     let instance = wgpu::Instance::new(wgpu::InstanceDescriptor {
         backends,
-        ..wgpu::InstanceDescriptor::default()
+        ..wgpu::InstanceDescriptor::new_without_display_handle()
     });
 
     let adapters = pollster::block_on(instance.enumerate_adapters(backends));

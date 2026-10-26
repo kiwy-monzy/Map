@@ -86,7 +86,12 @@ impl WazeClient {
     }
 
     /// Fetch all features inside a lat/lon bbox.
-    pub fn features_bbox(&self, bbox: &Bbox, road_types: &[u16], zoom: u8) -> Result<FeaturesResponse> {
+    pub fn features_bbox(
+        &self,
+        bbox: &Bbox,
+        road_types: &[u16],
+        zoom: u8,
+    ) -> Result<FeaturesResponse> {
         self.polite_wait();
         let url = self.features_url(bbox, road_types, zoom);
         let resp = self

@@ -3,6 +3,7 @@ name = "mapillary-rs"
 version = "0.1.0"
 edition = "2021"
 description = "Rust client for the Mapillary API v4 — vendored into ArchCraft (ureq transport)"
+license = "MIT"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -12,5 +13,5 @@ thiserror = "2"
 fast-mvt = { version = "0.7", features = ["reader"] }
 mvt-reader = "2"
 geo-types = "0.7"
-image = { workspace = true }
-ureq = { workspace = true }
+image = "0.25"
+ureq = { version = "2", features = ["json"] }

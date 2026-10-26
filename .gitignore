@@ -41,3 +41,6 @@ __pycache__/
 models.zip
 bundle.safetensors
 bundle.bin
+
+# ===== Tool caches =====
+.waze-cache/

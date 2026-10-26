@@ -57,8 +57,12 @@ impl Response {
         self.status
     }
     pub fn text(&self) -> Result<String, Error> {
-        String::from_utf8(self.body.clone())
-            .map_err(|e| Error { kind: "decode", status: None, url: Some(self.url.clone()), detail: e.to_string() })
+        String::from_utf8(self.body.clone()).map_err(|e| Error {
+            kind: "decode",
+            status: None,
+            url: Some(self.url.clone()),
+            detail: e.to_string(),
+        })
     }
     pub fn bytes(&self) -> Result<Vec<u8>, Error> {
         Ok(self.body.clone())
@@ -98,7 +102,8 @@ impl RequestBuilder {
     }
     pub fn json(mut self, value: &serde_json::Value) -> Self {
         self.json_body = Some(value.clone());
-        self.headers.push(("Content-Type".into(), "application/json".into()));
+        self.headers
+            .push(("Content-Type".into(), "application/json".into()));
         self
     }
     fn url_with_query(&self) -> String {
@@ -175,7 +180,6 @@ fn urlencoding_escape(s: &str) -> String {
 pub struct Client {
     agent: ureq::Agent,
     timeout: Option<Duration>,
-    user_agent: String,
 }
 
 /// Builder mirror.
@@ -186,7 +190,10 @@ pub struct ClientBuilder {
 
 impl Default for ClientBuilder {
     fn default() -> Self {
-        Self { timeout: None, user_agent: "archcraft-map/0.1".into() }
+        Self {
+            timeout: None,
+            user_agent: "archcraft-map/0.1".into(),
+        }
     }
 }
 
@@ -204,7 +211,10 @@ impl ClientBuilder {
             .user_agent(&self.user_agent)
             .timeout_connect(std::time::Duration::from_secs(20))
             .build();
-        Ok(Client { agent, timeout: self.timeout, user_agent: self.user_agent })
+        Ok(Client {
+            agent,
+            timeout: self.timeout,
+        })
     }
 }
 

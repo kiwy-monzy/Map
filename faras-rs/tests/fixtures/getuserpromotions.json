@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "code": "5",
+  "currency": "Tsh",
+  "discount_percentage": 0,
+  "max_miles_per_trip": 50,
+  "point_value": 3,
+  "bonus_to_userreferral": 0,
+  "is_referral": true,
+  "maximum_discount_value": 0,
+  "is_points": true,
+  "promotion": {
+    "current_promotion": 30,
+    "max_promotion": 500,
+    "promotion_trips": 10,
+    "promotion_type": 1,
+    "promotion_used_trips": 0,
+    "promotion_trips_left": 10,
+    "promo_expire_date": "2026-10-26T00:00:00.000Z",
+    "has_promo": true
+  }
+}

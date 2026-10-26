@@ -113,7 +113,11 @@ impl Config {
 
     /// The token to use: file → `tokens.primary` → `MAPILLARY_TOKEN` env.
     pub fn active_client_token(&self) -> Result<ClientToken> {
-        if let Some(t) = self.client_token.as_deref().filter(|s| !s.trim().is_empty()) {
+        if let Some(t) = self
+            .client_token
+            .as_deref()
+            .filter(|s| !s.trim().is_empty())
+        {
             return ClientToken::new(t);
         }
         if let Some(t) = self.tokens.get("primary").filter(|s| !s.trim().is_empty()) {
@@ -124,10 +128,15 @@ impl Config {
 
     /// Look up a named spare (`api_key`, `spare`, `original`, …).
     pub fn named_token(&self, name: &str) -> Result<ClientToken> {
-        self.tokens.get(name).cloned().filter(|s| !s.trim().is_empty()).map(ClientToken::new).unwrap_or(Err(Error::InvalidParam {
-            param: "tokens",
-            reason: format!("no token named `{name}` in config.yaml"),
-        }))
+        self.tokens
+            .get(name)
+            .cloned()
+            .filter(|s| !s.trim().is_empty())
+            .map(ClientToken::new)
+            .unwrap_or(Err(Error::InvalidParam {
+                param: "tokens",
+                reason: format!("no token named `{name}` in config.yaml"),
+            }))
     }
 }
 
@@ -154,13 +163,11 @@ fn expand_env(input: &str) -> Result<String> {
                 break;
             }
         }
-        if braced {
-            if chars.next() != Some('}') {
-                return Err(Error::InvalidParam {
-                    param: "config",
-                    reason: "unterminated ${…} in config.yaml".into(),
-                });
-            }
+        if braced && chars.next() != Some('}') {
+            return Err(Error::InvalidParam {
+                param: "config",
+                reason: "unterminated ${…} in config.yaml".into(),
+            });
         }
         if name.is_empty() {
             out.push('$');

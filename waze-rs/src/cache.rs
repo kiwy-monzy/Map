@@ -10,7 +10,10 @@ pub struct TileCache {
 
 impl TileCache {
     pub fn new<P: AsRef<Path>>(dir: P) -> Self {
-        Self { dir: dir.as_ref().to_path_buf(), max_age: Duration::from_secs(24 * 3600) }
+        Self {
+            dir: dir.as_ref().to_path_buf(),
+            max_age: Duration::from_secs(24 * 3600),
+        }
     }
 
     fn path(&self, z: u8, x: u32, y: u32) -> PathBuf {

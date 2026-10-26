@@ -1,0 +1,217 @@
+{
+  "success": true,
+  "message": "35",
+  "providers": [
+    {
+      "_id": "63ce9ac376564b898490a1bd",
+      "providerLocation": [
+        -6.77574,
+        39.22961
+      ],
+      "providerPreviousLocation": [
+        -6.77574,
+        39.22961
+      ],
+      "service_type": "636d301312f53aae7cce9871",
+      "typename": "Faras",
+      "map_pin_image_url": "service_type_map_pin_images/62a061fa6c7cae1de8fb4f99VvDNj.png"
+    },
+    {
+      "_id": "63d50f49e9f837136c302625",
+      "providerLocation": [
+        -6.7763533,
+        39.23014
+      ],
+      "providerPreviousLocation": [
+        -6.7752467,
+        39.2310033
+      ],
+      "service_type": "636d301312f53aae7cce9871",
+      "typename": "Faras",
+      "map_pin_image_url": "service_type_map_pin_images/62a061fa6c7cae1de8fb4f99VvDNj.png"
+    },
+    {
+      "_id": "65cf402a6124cf2bb607de8f",
+      "providerLocation": [
+        -6.7779261,
+        39.2283232
+      ],
+      "providerPreviousLocation": [
+        -6.7779261,
+        39.2283232
+      ],
+      "service_type": "630731d2fb7ee3d72fdf5518",
+      "typename": "Bajaj",
+      "map_pin_image_url": "service_type_map_pin_images/63073168886597d735b703f7o6aLi.png"
+    },
+    {
+      "_id": "64a58af7d35da17813830197",
+      "providerLocation": [
+        -6.7726956,
+        39.222378
+      ],
+      "providerPreviousLocation": [
+        -6.7726956,
+        39.222378
+      ],
+      "service_type": "630731d2fb7ee3d72fdf5518",
+      "typename": "Bajaj",
+      "map_pin_image_url": "service_type_map_pin_images/63073168886597d735b703f7o6aLi.png"
+    },
+    {
+      "_id": "6a60e0db82cf0c8c55fd395a",
+      "providerLocation": [
+        -6.77189,
+        39.2217717
+      ],
+      "providerPreviousLocation": [
+        -6.77189,
+        39.2217717
+      ],
+      "service_type": "630731d2fb7ee3d72fdf5518",
+      "typename": "Bajaj",
+      "map_pin_image_url": "service_type_map_pin_images/63073168886597d735b703f7o6aLi.png"
+    },
+    {
+      "_id": "6a1be944e849723718d63821",
+      "providerLocation": [
+        -6.7774047,
+        39.2258395
+      ],
+      "providerPreviousLocation": [
+        -6.7774047,
+        39.2258395
+      ],
+      "service_type": "63073235886597d735b70402",
+      "typename": "Boda",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png"
+    },
+    {
+      "_id": "63b8204a4ff2cac1e2d99083",
+      "providerLocation": [
+        -6.7755217,
+        39.2265833
+      ],
+      "providerPreviousLocation": [
+        -6.7755217,
+        39.2265833
+      ],
+      "service_type": "63073235886597d735b70402",
+      "typename": "Boda",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png"
+    },
+    {
+      "_id": "6aa85f0d3f386bbd70b94acf",
+      "providerLocation": [
+        -6.776525,
+        39.2277333
+      ],
+      "providerPreviousLocation": [
+        -6.7773317,
+        39.2285617
+      ],
+      "service_type": "63073235886597d735b70402",
+      "typename": "Boda",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png"
+    },
+    {
+      "_id": "6a3cce7c33a64bdfad9de86f",
+      "providerLocation": [
+        -6.7754408,
+        39.2197157
+      ],
+      "providerPreviousLocation": [
+        -6.7773904,
+        39.2182831
+      ],
+      "service_type": "63073235886597d735b70402",
+      "typename": "Boda",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png"
+    },
+    {
+      "_id": "6a8e7c4b0d202af464690f02",
+      "providerLocation": [
+        -6.7784417,
+        39.2290046
+      ],
+      "providerPreviousLocation": [
+        -6.7784417,
+        39.2290046
+      ],
+      "service_type": "63073235886597d735b70402",
+      "typename": "Boda",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png"
+    },
+    {
+      "_id": "63dd019725c2169f446c9b70",
+      "providerLocation": [
+        -6.7723073,
+        39.2241964
+      ],
+      "providerPreviousLocation": [
+        -6.7723073,
+        39.2241964
+      ],
+      "service_type": "63073235886597d735b70402",
+      "typename": "Boda",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png"
+    },
+    {
+      "_id": "6a5a2662d5f76e1c6af84a00",
+      "providerLocation": [
+        -6.7766127,
+        39.229762
+      ],
+      "providerPreviousLocation": [
+        -6.7766127,
+        39.229762
+      ],
+      "service_type": "63073235886597d735b70402",
+      "typename": "Boda",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png"
+    },
+    {
+      "_id": "65c38a0a453576bbc5da49d8",
+      "providerLocation": [
+        -6.7763553,
+        39.2299371
+      ],
+      "providerPreviousLocation": [
+        -6.7763553,
+        39.2299371
+      ],
+      "service_type": "63073235886597d735b70402",
+      "typename": "Boda",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png"
+    },
+    {
+      "_id": "6a4a5d6efaf9479aab079ea8",
+      "providerLocation": [
+        -6.7762932,
+        39.2301849
+      ],
+      "providerPreviousLocation": [
+        -6.7762932,
+        39.2301849
+      ],
+      "service_type": "63073235886597d735b70402",
+      "typename": "Boda",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png"
+    },
+    {
+      "_id": "6aa10f2bc6979ffcd7051472",
+      "providerLocation": [
+        -6.7716388,
+        39.2215042
+      ],
+      "providerPreviousLocation": [
+        -6.7716388,
+        39.2215042
+      ],
+      "service_type": "63073235886597d735b70402",
+      "typename": "Boda",
+      "map_pin_image_url": "service_type_map_pin_images/62a85ae7b5f9787e8b55c974b3ITU.png"
+    }
+  ],
+  "prices": []
+}

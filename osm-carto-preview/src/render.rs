@@ -78,7 +78,7 @@ impl PaintCmd {
     }
 
     fn stroke(
-        points: Vec<(f32, f32)>,
+        points: Arc<Vec<(f32, f32)>>,
         color: u32,
         alpha: f32,
         width: f32,
@@ -87,7 +87,7 @@ impl PaintCmd {
         dash: Option<Vec<f32>>,
     ) -> Self {
         Self {
-            points: Arc::new(points),
+            points,
             closed: false,
             color,
             alpha,
@@ -526,12 +526,12 @@ impl Renderer {
             };
             (self.palette.rail_color, w)
         };
-        let pts = decimate(&feat.coords, z, tx, ty, SS, min_px_for(z));
+        let pts = Arc::new(decimate(&feat.coords, z, tx, ty, SS, min_px_for(z)));
         if pts.len() < 2 {
             return;
         }
         cmds.push(PaintCmd::stroke(
-            Arc::new(pts),
+            Arc::clone(&pts),
             color,
             1.0,
             width * SS,
@@ -542,7 +542,7 @@ impl Renderer {
         if z >= 12 {
             let wd = if z >= 13 { 1.0 } else { 0.75 };
             cmds.push(PaintCmd::stroke(
-                Arc::new(pts),
+                Arc::clone(&pts),
                 0xffffff,
                 1.0,
                 wd * SS,
