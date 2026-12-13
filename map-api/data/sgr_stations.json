@@ -1,0 +1,104 @@
+{
+  "fetched_at": "2026-12-13T00:00:00Z",
+  "geocoder": "OSM Nominatim (nominatim.openstreetmap.org)",
+  "station_ids_source": "TRC sgrticket-api.trc.co.tz/TICIDIS/api/v1/Public/GetTripAssignedStations (live)",
+  "stations": [
+    {
+      "id": 1,
+      "name": "Dar Es Salaam",
+      "lat": -6.8464084,
+      "lng": 39.2450325,
+      "source": "railway_station",
+      "osm_display": "Dar es Salaam, Nyerere Road, Sandali, Temeke MC, Dar es Salaam, Coastal Zone, 38656, Tanzania"
+    },
+    {
+      "id": 2,
+      "name": "Pugu",
+      "lat": -6.8844546,
+      "lng": 39.1251581,
+      "source": "railway_station",
+      "osm_display": "Pugu, Pugu Station Road, Pugu Station, Ilala Municipal, Dar es Salaam, Coastal Zone, 12110, Tanzania"
+    },
+    {
+      "id": 3,
+      "name": "Soga",
+      "lat": -6.8362633,
+      "lng": 38.8603351,
+      "source": "railway_station",
+      "osm_display": "Soga, Mpiji Road, Bokomnemela, Kibaha, Pwani, Coastal Zone, Tanzania"
+    },
+    {
+      "id": 4,
+      "name": "Ruvu",
+      "lat": -6.8101898,
+      "lng": 38.6731859,
+      "source": "railway_station",
+      "osm_display": "Ruvu, R706, Mzenga B, Kibaha, Pwani, Coastal Zone, Tanzania"
+    },
+    {
+      "id": 5,
+      "name": "Ngerengere",
+      "lat": -6.7781203,
+      "lng": 38.1350871,
+      "source": "railway_station",
+      "osm_display": "Ngerengere, Morogoro, Coastal Zone, Tanzania"
+    },
+    {
+      "id": 6,
+      "name": "Morogoro",
+      "lat": -6.8223524,
+      "lng": 37.6724324,
+      "source": "railway_station",
+      "osm_display": "Morogoro, Station Road, Morogoro, Morogoro Municipal, Morogoro, Coastal Zone, 67104, Tanzania"
+    },
+    {
+      "id": 8,
+      "name": "Mkata",
+      "lat": -6.7580657,
+      "lng": 37.3481648,
+      "source": "railway_station",
+      "osm_display": "Mkata, OP05, Kilosa, Morogoro, Coastal Zone, Tanzania"
+    },
+    {
+      "id": 9,
+      "name": "Kilosa",
+      "lat": -6.8166629,
+      "lng": 37.0307831,
+      "source": "railway_station",
+      "osm_display": "Kilosa, natural path, Manzese B, Kilosa, Morogoro, Coastal Zone, Tanzania"
+    },
+    {
+      "id": 11,
+      "name": "Kidete",
+      "lat": -6.6466273,
+      "lng": 36.7056189,
+      "source": "railway_station",
+      "osm_display": "Kidete, to station, Kidete, Kilosa, Morogoro, Coastal Zone, Tanzania"
+    },
+    {
+      "id": 13,
+      "name": "Gulwe",
+      "lat": -6.4495714,
+      "lng": 36.4113314,
+      "source": "railway_station",
+      "osm_display": "Gulwe, Road to Kibakwe, Gulwe, Mpwapwa, Dodoma, Central Zone, Tanzania"
+    },
+    {
+      "id": 10,
+      "name": "Igandu",
+      "lat": -6.3582753,
+      "lng": 36.1407051,
+      "source": "railway_station",
+      "osm_display": "Igandu, OP11, Chamwino, Dodoma, Central Zone, Tanzania"
+    },
+    {
+      "id": 12,
+      "name": "Dodoma",
+      "lat": -6.1839376,
+      "lng": 35.7493783,
+      "source": "railway_station",
+      "osm_display": "Dodoma, Keeka Road, Kilimani, Dodoma, Dodoma City, Dodoma, Central Zone, 41110, Tanzania"
+    }
+  ],
+  "line_order_ids": [1, 2, 3, 4, 5, 6, 8, 9, 11, 13, 10, 12]
+}
