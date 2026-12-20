@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Road</title>
+  <path d="M12 52 L52 52 L38 10 L26 10 Z" fill="#e2e8ef"/>
+  <path d="M12 52 L52 52 L52 58 L12 58 Z" fill="#b8c3cf"/>
+  <path d="M30.9 46 L33.1 46 L33 41 L31 41 Z" fill="#34465b"/>
+  <path d="M31 35 L33 35 L32.9 31 L31.1 31 Z" fill="#34465b"/>
+  <path d="M31.1 25 L32.9 25 L32.85 22 L31.15 22 Z" fill="#34465b"/>
+  <path d="M31.15 16 L32.85 16 L32.8 14 L31.2 14 Z" fill="#34465b"/>
+  <path d="M12 52 L26 10" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M52 52 L38 10" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M26 10 L38 10" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 52 L52 52" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 52 L12 58 L52 58 L52 52" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
